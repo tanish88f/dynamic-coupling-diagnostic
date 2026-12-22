@@ -21,3 +21,15 @@ abstract: >-
   Code, derived data, and paper for a three-stage diagnostic of dynamic coupling in a panel of
   equity returns, with surrogate calibration, five conditional theorems, and an evaluation on 62
   U.S. equities (2007-2024) that finds no statistically significant early-warning skill.
+doi: "10.6084/m9.figshare.35468989"
+preferred-citation:
+  type: article
+  status: preprint
+  title: "Dynamic Coupling and Forward Diversification in Equity Markets: A Surrogate-Calibrated Operator Diagnostic"
+  authors:
+    - given-names: "Tanish"
+      family-names: "Singh"
+      orcid: "https://orcid.org/0009-0004-4755-6169"
+  year: 2026
+  journal: "Figshare preprint"
+  doi: "10.6084/m9.figshare.35468986"

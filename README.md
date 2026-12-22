@@ -121,7 +121,11 @@ repro/         release checks, seeds, data lineage, pinned versions
 tests/         numerical checks of the theorems and of the released results
 ```
 
-To cite this work, see [CITATION.cff](CITATION.cff).
+To cite the paper: Singh, T. (2026). *Dynamic Coupling and Forward Diversification in Equity Markets: A Surrogate-Calibrated Operator Diagnostic*. Preprint.
+[doi.org/10.6084/m9.figshare.35468986](https://doi.org/10.6084/m9.figshare.35468986)
+
+To cite this release of the code: [doi.org/10.6084/m9.figshare.35468989](https://doi.org/10.6084/m9.figshare.35468989). See also
+[CITATION.cff](CITATION.cff).
 
 ---
 
