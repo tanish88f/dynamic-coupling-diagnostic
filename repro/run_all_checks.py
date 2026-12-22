@@ -85,7 +85,8 @@ gate("ledger unchanged by rebuild", sha(led) == before)
 print("\n[5] determinism (fast analysis scripts)")
 FAST = [("fix2_auc_ci.py", "fix2_auc_ci.json"),
         ("fix10_stage2_ablation.py", "fix10_stage2_ablation.json"),
-        ("fix11_event_base_rate.py", "fix11_event_base_rate.json")]
+        ("fix11_event_base_rate.py", "fix11_event_base_rate.json"),
+        ("fix13_rho_factors.py", "fix13_rho_factors.json")]
 # Simulation studies: about seven minutes in total, so only with --slow.
 SLOW = [("../synthetic/scp_synthetic.py", "synthetic_results.json"),
         ("fix7_wn.py", "fix7_wn.json"),
@@ -178,7 +179,7 @@ if shutil.which("pdflatex") is None:
     print("  [SKIP] pdflatex not installed")
 else:
     with tempfile.TemporaryDirectory() as td:
-        for item in ("main.tex", "refs.bib", "main.bbl"):
+        for item in ("main.tex", "refs.bib", "main.bbl", "twocolumn.sty"):
             src = os.path.join(ROOT, "paper", item)
             if os.path.exists(src):
                 shutil.copy(src, td)

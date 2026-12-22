@@ -46,11 +46,33 @@ def test_theorem1_capacity_is_forward_effective_rank():
     assert C.erank(cov) == pytest.approx(s.sum() ** 2 / (s ** 2).sum(), rel=1e-10)
 
 
-def test_theorem2_same_margin_different_mechanism():
-    B1 = np.diag([-0.1, -0.5])
-    B2 = np.array([[-0.3, 0.2], [0.2, -0.3]])
-    assert np.linalg.eigvalsh(B1)[-1] == pytest.approx(np.linalg.eigvalsh(B2)[-1])
+@pytest.mark.parametrize("m,theta", [(0.05, 0.3), (0.2, 0.7), (0.9, 0.5)])
+def test_theorem2a_same_summaries_different_coupling(m, theta):
+    """Same covariance, margin and autocorrelation of the mean; only one system is coupled."""
+    B1 = -m * np.eye(2)
+    B2 = np.array([[-m - theta, theta], [theta, -m - theta]])
     assert np.abs(C.offd(B1)).max() == 0 < np.abs(C.offd(B2)).max()
+    for B in (B1, B2):
+        A = np.eye(2) + B
+        assert np.linalg.eigvalsh(np.eye(2) - A @ A.T)[0] > 0        # valid shock covariance for Cov(X) = I
+        assert -np.linalg.eigvalsh(B)[-1] == pytest.approx(m)
+        one = np.ones(2)
+        assert one @ A @ one / (one @ one) == pytest.approx(1 - m)   # autocorrelation of the mean
+
+
+def test_theorem2b_factor_model_has_a_feedback_twin():
+    """A first-order system with the factor model's operator, covariance and first autocovariance."""
+    b = np.random.default_rng(4).uniform(-1.5, 1.5, 12)
+    phi, v, s2 = 0.9, 2.0, 0.7
+    cov, cross = v * np.outer(b, b) + s2 * np.eye(12), phi * v * np.outer(b, b)
+    A = cross @ np.linalg.inv(cov)
+    shocks = cov - A @ cov @ A.T
+    assert np.linalg.eigvalsh(shocks)[0] >= s2 - 1e-10
+    assert np.abs(np.linalg.eigvals(A)).max() < 1
+    state = np.zeros((12, 12))
+    for _ in range(600):
+        state = A @ state @ A.T + shocks
+    assert np.allclose(state, cov) and np.allclose(A @ state, cross)
 
 
 def test_theorem4_common_factor_operator():
@@ -63,6 +85,26 @@ def test_theorem4_common_factor_operator():
     c = v * phi / (s2 + v * (b @ b))
     assert np.allclose(B, c * np.outer(b, b) - np.eye(40), atol=1e-10)
     assert C.rhoB(B) > 0.99
+
+
+@pytest.mark.parametrize("seed", range(5))
+def test_theorem4a_lower_bound(seed):
+    """rho >= 1 - 4 beta / (1 - beta) for one factor, at any persistence and noise level."""
+    rng = np.random.default_rng(seed)
+    b = rng.uniform(0.1, 1.5, 40) * rng.choice([-1, 1], 40)
+    phi, v, s2 = rng.uniform(0.1, 0.99), rng.uniform(0.1, 20), rng.uniform(0.1, 5)
+    beta = (b ** 2).max() / (b @ b)
+    c = phi * v / (s2 + v * (b @ b))
+    assert beta < 0.2
+    assert C.rhoB(c * np.outer(b, b) - np.eye(40)) >= 1 - 4 * beta / (1 - beta)
+
+
+def test_several_factors_lower_rho_without_feedback():
+    from fix13_rho_factors import baskets, operator, NOISE
+    rng = np.random.default_rng(5)
+    med = [np.median([C.rhoB(operator(m.T @ m, NOISE ** 2)) for m in (baskets(rng, k) for _ in range(40))])
+           for k in (1, 3, 8)]
+    assert med[0] > 0.98 > med[1] > 0.3 > med[2]
 
 
 def test_theorem4_coupling_branch_diagonal_is_own_reversion():

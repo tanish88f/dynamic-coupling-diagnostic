@@ -88,6 +88,11 @@ add_json("fix8_portfolio.json", "fix8", "regenerated")
 add_json("fix9_corrinnov.json", "fix9", "regenerated")
 add_json("fix10_stage2_ablation.json", "fix10", "verified-exact")
 add_json("fix11_event_base_rate.json", "fix11", "verified-exact")
+add_json("fix13_rho_factors.json", "fix13", "verified-exact")
+for row in json.load(open(os.path.join(HERE, "fix13_rho_factors.json"), encoding="utf-8"))["by_number_of_baskets"]:
+    for k in ("p10", "median", "p90"):
+        rows.append((f"fix13.baskets_{row['K']}.{k}", row[k], "results/fix13_rho_factors.json",
+                     "by_number_of_baskets", "verified-exact"))
 
 out = os.path.join(ROOT, "numbers_ledger.tsv")
 with open(out, "w", encoding="utf-8", newline="\n") as f:

@@ -1,151 +1,133 @@
-\begin{thebibliography}{25}
-\newcommand{\enquote}[1]{``#1''}
-\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+\begin{thebibliography}{17}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
 
-\bibitem[\protect\citeauthoryear{Acemoglu, Carvalho, Ozdaglar, and
-  Tahbaz-Salehi}{Acemoglu et~al.}{2012}]{acemoglu2012network}
-\textsc{Acemoglu, D., V.~M. Carvalho, A.~Ozdaglar, and A.~Tahbaz-Salehi}
-  (2012): \enquote{The Network Origins of Aggregate Fluctuations,}
-  \emph{Econometrica}, 80, 1977--2016.
+\bibitem[Adrian and Brunnermeier(2016)]{adrian2016covar}
+Tobias Adrian and Markus~K. Brunnermeier.
+\newblock {CoVaR}.
+\newblock \emph{American Economic Review}, 106\penalty0 (7):\penalty0
+  1705--1741, 2016.
+\newblock \doi{10.1257/aer.20120555}.
 
-\bibitem[\protect\citeauthoryear{Adrian and Brunnermeier}{Adrian and
-  Brunnermeier}{2016}]{adrian2016covar}
-\textsc{Adrian, T. and M.~K. Brunnermeier} (2016): \enquote{{CoVaR},}
-  \emph{American Economic Review}, 106, 1705--1741.
+\bibitem[Bai and Ng(2002)]{baing2002}
+Jushan Bai and Serena Ng.
+\newblock Determining the number of factors in approximate factor models.
+\newblock \emph{Econometrica}, 70\penalty0 (1):\penalty0 191--221, 2002.
+\newblock \doi{10.1111/1468-0262.00273}.
 
-\bibitem[\protect\citeauthoryear{Almgren and Chriss}{Almgren and
-  Chriss}{2001}]{almgren2001optimal}
-\textsc{Almgren, R. and N.~Chriss} (2001): \enquote{Optimal Execution of
-  Portfolio Transactions,} \emph{Journal of Risk}, 3, 5--39.
+\bibitem[Basu and Michailidis(2015)]{basu2015}
+Sumanta Basu and George Michailidis.
+\newblock Regularized estimation in sparse high-dimensional time series models.
+\newblock \emph{The Annals of Statistics}, 43\penalty0 (4):\penalty0
+  1535--1567, 2015.
+\newblock \doi{10.1214/15-AOS1315}.
 
-\bibitem[\protect\citeauthoryear{Bai and Ng}{Bai and Ng}{2002}]{baing2002}
-\textsc{Bai, J. and S.~Ng} (2002): \enquote{Determining the Number of Factors
-  in Approximate Factor Models,} \emph{Econometrica}, 70, 191--221.
+\bibitem[Billio et~al.(2012)Billio, Getmansky, Lo, and
+  Pelizzon]{billio2012econometric}
+Monica Billio, Mila Getmansky, Andrew~W. Lo, and Loriana Pelizzon.
+\newblock Econometric measures of connectedness and systemic risk in the
+  finance and insurance sectors.
+\newblock \emph{Journal of Financial Economics}, 104\penalty0 (3):\penalty0
+  535--559, 2012.
+\newblock \doi{10.1016/j.jfineco.2011.12.010}.
 
-\bibitem[\protect\citeauthoryear{Barroso and Santa-Clara}{Barroso and
-  Santa-Clara}{2015}]{barroso2015momentum}
-\textsc{Barroso, P. and P.~Santa-Clara} (2015): \enquote{Momentum Has Its
-  Moments,} \emph{Journal of Financial Economics}, 116, 111--120.
+\bibitem[Brownlees and Engle(2017)]{brownlees2017srisk}
+Christian Brownlees and Robert~F. Engle.
+\newblock {SRISK}: A conditional capital shortfall measure of systemic risk.
+\newblock \emph{The Review of Financial Studies}, 30\penalty0 (1):\penalty0
+  48--79, 2017.
+\newblock \doi{10.1093/rfs/hhw060}.
 
-\bibitem[\protect\citeauthoryear{Basu and Michailidis}{Basu and
-  Michailidis}{2015}]{basu2015}
-\textsc{Basu, S. and G.~Michailidis} (2015): \enquote{Regularized Estimation in
-  Sparse High-Dimensional Time Series Models,} \emph{The Annals of Statistics},
-  43, 1535--1567.
+\bibitem[Brunnermeier and Pedersen(2009)]{brunnermeier2009}
+Markus~K. Brunnermeier and Lasse~Heje Pedersen.
+\newblock Market liquidity and funding liquidity.
+\newblock \emph{The Review of Financial Studies}, 22\penalty0 (6):\penalty0
+  2201--2238, 2009.
+\newblock \doi{10.1093/rfs/hhn098}.
 
-\bibitem[\protect\citeauthoryear{Billio, Getmansky, Lo, and Pelizzon}{Billio
-  et~al.}{2012}]{billio2012econometric}
-\textsc{Billio, M., M.~Getmansky, A.~W. Lo, and L.~Pelizzon} (2012):
-  \enquote{Econometric Measures of Connectedness and Systemic Risk in the
-  Finance and Insurance Sectors,} \emph{Journal of Financial Economics}, 104,
-  535--559.
+\bibitem[Dakos et~al.(2012)Dakos, Carpenter, Brock, Ellison, Guttal, Ives,
+  K{\'e}fi, Livina, Seekell, van Nes, and Scheffer]{dakos2012}
+Vasilis Dakos, Stephen~R. Carpenter, William~A. Brock, Aaron~M. Ellison,
+  Vishwesha Guttal, Anthony~R. Ives, Sonia K{\'e}fi, Valerie Livina, David~A.
+  Seekell, Egbert~H. van Nes, and Marten Scheffer.
+\newblock Methods for detecting early warnings of critical transitions in time
+  series illustrated using simulated ecological data.
+\newblock \emph{PLoS ONE}, 7\penalty0 (7):\penalty0 e41010, 2012.
+\newblock \doi{10.1371/journal.pone.0041010}.
 
-\bibitem[\protect\citeauthoryear{Brownlees and Engle}{Brownlees and
-  Engle}{2017}]{brownlees2017srisk}
-\textsc{Brownlees, C. and R.~F. Engle} (2017): \enquote{{SRISK}: A Conditional
-  Capital Shortfall Measure of Systemic Risk,} \emph{The Review of Financial
-  Studies}, 30, 48--79.
+\bibitem[DeLong et~al.(1988)DeLong, DeLong, and Clarke-Pearson]{delong1988}
+Elizabeth~R. DeLong, David~M. DeLong, and Daniel~L. Clarke-Pearson.
+\newblock Comparing the areas under two or more correlated receiver operating
+  characteristic curves: A nonparametric approach.
+\newblock \emph{Biometrics}, 44\penalty0 (3):\penalty0 837--845, 1988.
+\newblock \doi{10.2307/2531595}.
 
-\bibitem[\protect\citeauthoryear{Brunnermeier and Pedersen}{Brunnermeier and
-  Pedersen}{2009}]{brunnermeier2009}
-\textsc{Brunnermeier, M.~K. and L.~H. Pedersen} (2009): \enquote{Market
-  Liquidity and Funding Liquidity,} \emph{The Review of Financial Studies}, 22,
-  2201--2238.
+\bibitem[Diebold and Y{\i}lmaz(2014)]{diebold2014network}
+Francis~X. Diebold and Kamil Y{\i}lmaz.
+\newblock On the network topology of variance decompositions: Measuring the
+  connectedness of financial firms.
+\newblock \emph{Journal of Econometrics}, 182\penalty0 (1):\penalty0 119--134,
+  2014.
+\newblock \doi{10.1016/j.jeconom.2014.04.012}.
 
-\bibitem[\protect\citeauthoryear{Cand{\`e}s and Recht}{Cand{\`e}s and
-  Recht}{2009}]{candes2009}
-\textsc{Cand{\`e}s, E.~J. and B.~Recht} (2009): \enquote{Exact Matrix
-  Completion via Convex Optimization,} \emph{Foundations of Computational
-  Mathematics}, 9, 717--772.
+\bibitem[Fan et~al.(2013)Fan, Liao, and Mincheva]{fan2013poet}
+Jianqing Fan, Yuan Liao, and Martina Mincheva.
+\newblock Large covariance estimation by thresholding principal orthogonal
+  complements.
+\newblock \emph{Journal of the Royal Statistical Society: Series B (Statistical
+  Methodology)}, 75\penalty0 (4):\penalty0 603--680, 2013.
+\newblock \doi{10.1111/rssb.12016}.
 
-\bibitem[\protect\citeauthoryear{Dakos, Carpenter, Brock, Ellison, Guttal,
-  Ives, K{\'e}fi, Livina, Seekell, van Nes, and Scheffer}{Dakos
-  et~al.}{2012}]{dakos2012}
-\textsc{Dakos, V., S.~R. Carpenter, W.~A. Brock, A.~M. Ellison, V.~Guttal,
-  A.~R. Ives, S.~K{\'e}fi, V.~Livina, D.~A. Seekell, E.~H. van Nes, and
-  M.~Scheffer} (2012): \enquote{Methods for Detecting Early Warnings of
-  Critical Transitions in Time Series Illustrated Using Simulated Ecological
-  Data,} \emph{PLoS ONE}, 7, e41010.
+\bibitem[G{\^a}rleanu and Pedersen(2011)]{garleanu2011}
+Nicolae G{\^a}rleanu and Lasse~Heje Pedersen.
+\newblock Margin-based asset pricing and deviations from the law of one price.
+\newblock \emph{The Review of Financial Studies}, 24\penalty0 (6):\penalty0
+  1980--2022, 2011.
+\newblock \doi{10.1093/rfs/hhr027}.
 
-\bibitem[\protect\citeauthoryear{DeLong, DeLong, and Clarke-Pearson}{DeLong
-  et~al.}{1988}]{delong1988}
-\textsc{DeLong, E.~R., D.~M. DeLong, and D.~L. Clarke-Pearson} (1988):
-  \enquote{Comparing the Areas under Two or More Correlated Receiver Operating
-  Characteristic Curves: A Nonparametric Approach,} \emph{Biometrics}, 44,
-  837--845.
+\bibitem[Grossman and Miller(1988)]{grossman1988}
+Sanford~J. Grossman and Merton~H. Miller.
+\newblock Liquidity and market structure.
+\newblock \emph{The Journal of Finance}, 43\penalty0 (3):\penalty0 617--633,
+  1988.
+\newblock \doi{10.1111/j.1540-6261.1988.tb04594.x}.
 
-\bibitem[\protect\citeauthoryear{Diebold and Y{\i}lmaz}{Diebold and
-  Y{\i}lmaz}{2014}]{diebold2014network}
-\textsc{Diebold, F.~X. and K.~Y{\i}lmaz} (2014): \enquote{On the Network
-  Topology of Variance Decompositions: Measuring the Connectedness of Financial
-  Firms,} \emph{Journal of Econometrics}, 182, 119--134.
+\bibitem[K{\"u}nsch(1989)]{kunsch1989}
+Hans~R. K{\"u}nsch.
+\newblock The jackknife and the bootstrap for general stationary observations.
+\newblock \emph{The Annals of Statistics}, 17\penalty0 (3):\penalty0
+  1217--1241, 1989.
+\newblock \doi{10.1214/aos/1176347265}.
 
-\bibitem[\protect\citeauthoryear{Fan, Liao, and Mincheva}{Fan
-  et~al.}{2013}]{fan2013poet}
-\textsc{Fan, J., Y.~Liao, and M.~Mincheva} (2013): \enquote{Large Covariance
-  Estimation by Thresholding Principal Orthogonal Complements,} \emph{Journal
-  of the Royal Statistical Society: Series B (Statistical Methodology)}, 75,
-  603--680.
+\bibitem[Lehmann and Romano(2005)]{lehmann2005}
+Erich~L. Lehmann and Joseph~P. Romano.
+\newblock \emph{Testing Statistical Hypotheses}.
+\newblock Springer, New York, 3 edition, 2005.
+\newblock \doi{10.1007/0-387-27605-X}.
 
-\bibitem[\protect\citeauthoryear{G{\^a}rleanu and Pedersen}{G{\^a}rleanu and
-  Pedersen}{2011}]{garleanu2011}
-\textsc{G{\^a}rleanu, N. and L.~H. Pedersen} (2011): \enquote{Margin-based
-  Asset Pricing and Deviations from the Law of One Price,} \emph{The Review of
-  Financial Studies}, 24, 1980--2022.
+\bibitem[May et~al.(2008)May, Levin, and Sugihara]{may2008}
+Robert~M. May, Simon~A. Levin, and George Sugihara.
+\newblock Complex systems: Ecology for bankers.
+\newblock \emph{Nature}, 451\penalty0 (7181):\penalty0 893--895, 2008.
+\newblock \doi{10.1038/451893a}.
 
-\bibitem[\protect\citeauthoryear{Grossman and Miller}{Grossman and
-  Miller}{1988}]{grossman1988}
-\textsc{Grossman, S.~J. and M.~H. Miller} (1988): \enquote{Liquidity and Market
-  Structure,} \emph{The Journal of Finance}, 43, 617--633.
+\bibitem[Moreira and Muir(2017)]{moreira2017volatility}
+Alan Moreira and Tyler Muir.
+\newblock Volatility-managed portfolios.
+\newblock \emph{The Journal of Finance}, 72\penalty0 (4):\penalty0 1611--1644,
+  2017.
+\newblock \doi{10.1111/jofi.12513}.
 
-\bibitem[\protect\citeauthoryear{Ho and Stoll}{Ho and Stoll}{1981}]{ho1981}
-\textsc{Ho, T. and H.~R. Stoll} (1981): \enquote{Optimal Dealer Pricing under
-  Transactions and Return Uncertainty,} \emph{Journal of Financial Economics},
-  9, 47--73.
-
-\bibitem[\protect\citeauthoryear{K{\"u}nsch}{K{\"u}nsch}{1989}]{kunsch1989}
-\textsc{K{\"u}nsch, H.~R.} (1989): \enquote{The Jackknife and the Bootstrap for
-  General Stationary Observations,} \emph{The Annals of Statistics}, 17,
-  1217--1241.
-
-\bibitem[\protect\citeauthoryear{Lehmann and Romano}{Lehmann and
-  Romano}{2005}]{lehmann2005}
-\textsc{Lehmann, E.~L. and J.~P. Romano} (2005): \emph{Testing Statistical
-  Hypotheses}, New York: Springer, 3 ed.
-
-\bibitem[\protect\citeauthoryear{May, Levin, and Sugihara}{May
-  et~al.}{2008}]{may2008}
-\textsc{May, R.~M., S.~A. Levin, and G.~Sugihara} (2008): \enquote{Complex
-  systems: Ecology for bankers,} \emph{Nature}, 451, 893--895.
-
-\bibitem[\protect\citeauthoryear{Moreira and Muir}{Moreira and
-  Muir}{2017}]{moreira2017volatility}
-\textsc{Moreira, A. and T.~Muir} (2017): \enquote{Volatility-Managed
-  Portfolios,} \emph{The Journal of Finance}, 72, 1611--1644.
-
-\bibitem[\protect\citeauthoryear{Negahban, Ravikumar, Wainwright, and
-  Yu}{Negahban et~al.}{2012}]{negahban2012}
-\textsc{Negahban, S.~N., P.~Ravikumar, M.~J. Wainwright, and B.~Yu} (2012):
-  \enquote{A Unified Framework for High-Dimensional Analysis of {M}-Estimators
-  with Decomposable Regularizers,} \emph{Statistical Science}, 27, 538--557.
-
-\bibitem[\protect\citeauthoryear{Romano and Wolf}{Romano and
-  Wolf}{2005}]{romano2005stepwise}
-\textsc{Romano, J.~P. and M.~Wolf} (2005): \enquote{Stepwise Multiple Testing
-  as Formalized Data Snooping,} \emph{Econometrica}, 73, 1237--1282.
-
-\bibitem[\protect\citeauthoryear{Scheffer, Bascompte, Brock, Brovkin,
-  Carpenter, Dakos, Held, van Nes, Rietkerk, and Sugihara}{Scheffer
-  et~al.}{2009}]{scheffer2009}
-\textsc{Scheffer, M., J.~Bascompte, W.~A. Brock, V.~Brovkin, S.~R. Carpenter,
-  V.~Dakos, H.~Held, E.~H. van Nes, M.~Rietkerk, and G.~Sugihara} (2009):
-  \enquote{Early-warning signals for critical transitions,} \emph{Nature}, 461,
-  53--59.
-
-\bibitem[\protect\citeauthoryear{Yu, Wang, and Samworth}{Yu
-  et~al.}{2015}]{yu2015}
-\textsc{Yu, Y., T.~Wang, and R.~J. Samworth} (2015): \enquote{A Useful Variant
-  of the {Davis--Kahan} Theorem for Statisticians,} \emph{Biometrika}, 102,
-  315--323.
+\bibitem[Scheffer et~al.(2009)Scheffer, Bascompte, Brock, Brovkin, Carpenter,
+  Dakos, Held, van Nes, Rietkerk, and Sugihara]{scheffer2009}
+Marten Scheffer, Jordi Bascompte, William~A. Brock, Victor Brovkin, Stephen~R.
+  Carpenter, Vasilis Dakos, Hermann Held, Egbert~H. van Nes, Max Rietkerk, and
+  George Sugihara.
+\newblock Early-warning signals for critical transitions.
+\newblock \emph{Nature}, 461\penalty0 (7260):\penalty0 53--59, 2009.
+\newblock \doi{10.1038/nature08227}.
 
 \end{thebibliography}

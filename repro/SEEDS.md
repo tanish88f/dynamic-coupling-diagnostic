@@ -13,6 +13,7 @@ depend on hash ordering, but it is pinned for strictness.
 | `analysis/fix7_wn.py` | `default_rng(7)` | 200 reps/ratio, B=60 surrogates |
 | `analysis/fix11_event_base_rate.py` | none | every circular offset is enumerated |
 | `analysis/fix12_residualization_size.py` | `default_rng([7, N, 100φ])` | 200 AR(1) panels per cell, 40 surrogates |
+| `analysis/fix13_rho_factors.py` | `default_rng(7)` | 400 random sets of loadings per case; population values, no estimation |
 | `analysis/fix8_portfolio.py` | none | fully deterministic (no sampling) |
 
 **Verified determinism.** Re-running `fix2_auc_ci.py`, `fix3_alignment.py`, `fix8_portfolio.py`, and

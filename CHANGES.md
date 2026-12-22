@@ -1,5 +1,29 @@
 # Changes
 
+## 1.2 (December 2026)
+
+The paper was rewritten, set in two columns and shortened from 39 to 9 pages, with seven new figures. While
+revising it I compared every description in the text with the code that produced the numbers. **No reported
+number changed.** These statements in earlier versions were wrong and are corrected:
+
+- *Estimator.* The operator is plain ridge least squares. Earlier versions described a nuclear-norm
+  estimator that no script uses.
+- *Stage 1.* The autocorrelation is that of the raw equal-weighted average return. Earlier versions said it
+  was computed on market residuals, whose cross-sectional average is zero by construction.
+- *Theorem 2* now covers volatility, correlation, the margin and the autocorrelation of the mean together, and
+  adds that a one-factor model has a feedback twin with the same covariance and operator.
+- *Theorem 4* now has a finite-sample-size bound instead of a limit. A low mechanism statistic is no longer read as
+  evidence for coupling: `analysis/fix13_rho_factors.py` (new) shows that several slowing factors lower it
+  with no feedback present.
+- *Simulated "coupling" processes* are several slowing baskets of stocks. Earlier versions described a
+  nonlinear feedback model that is not in the code.
+- *Theorem 5* is stated as the elementary bound it is, and as one possible reason for the 2007-09 miss.
+- The event rule, the calm-window sample, the surrogate count and the horizon curves are now defined exactly.
+- "Pre-registered" is now "pre-specified": nothing was registered publicly.
+
+These claims were removed because no released file supports them: the comparison of window lengths on U.S.
+data, the comparison of raw and residualized panels, a multiple-testing correction, and results for Indian stocks.
+
 ## 1.1 (December 2026)
 
 - Added the base rate of the event-table label (`analysis/fix11_event_base_rate.py`). Four leads in
