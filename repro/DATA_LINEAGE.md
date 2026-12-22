@@ -68,7 +68,7 @@ they produced for this release are shipped, so their numbers remain auditable wi
 
 ## Licensing of what *is* shipped
 
-Code: **MIT License** (see `../LICENSE`). The paper text and figures are © Tanish Singh and are not covered by the MIT License.
+Code: **MIT License** (see `../LICENSE`). The paper text and figures are © Tanish Singh, available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and are not covered by the MIT License.
 Derived numeric outputs (Tier 2–4) are released with the code under MIT. Third-party raw data: see the
 statement at the top of this file — not redistributed, not licensed here.
 
