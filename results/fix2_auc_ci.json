@@ -1,0 +1,129 @@
+{
+  "n_pre": 56,
+  "n_matched": 465,
+  "auc": {
+    "composite": 0.623,
+    "avgcorr": 0.541,
+    "pc1": 0.529,
+    "rvol": 0.587,
+    "coverank": 0.539
+  },
+  "delong": {
+    "avgcorr": {
+      "auc_composite": 0.623,
+      "auc_baseline": 0.541,
+      "diff": 0.0823,
+      "se_delong": 0.0696,
+      "ci95": [
+        -0.0541,
+        0.2187
+      ],
+      "z": 1.18,
+      "p_one_sided": 0.118
+    },
+    "pc1": {
+      "auc_composite": 0.623,
+      "auc_baseline": 0.529,
+      "diff": 0.0938,
+      "se_delong": 0.0701,
+      "ci95": [
+        -0.0436,
+        0.2312
+      ],
+      "z": 1.34,
+      "p_one_sided": 0.091
+    },
+    "rvol": {
+      "auc_composite": 0.623,
+      "auc_baseline": 0.587,
+      "diff": 0.0362,
+      "se_delong": 0.0659,
+      "ci95": [
+        -0.0931,
+        0.1654
+      ],
+      "z": 0.55,
+      "p_one_sided": 0.292
+    },
+    "coverank": {
+      "auc_composite": 0.623,
+      "auc_baseline": 0.539,
+      "diff": 0.0839,
+      "se_delong": 0.0699,
+      "ci95": [
+        -0.0531,
+        0.2209
+      ],
+      "z": 1.2,
+      "p_one_sided": 0.115
+    }
+  },
+  "block_bootstrap_60d_blocks": {
+    "avgcorr": {
+      "ci95": [
+        -0.1813,
+        0.3782
+      ],
+      "median": 0.0745,
+      "n_draws": 1000
+    },
+    "pc1": {
+      "ci95": [
+        -0.2053,
+        0.393
+      ],
+      "median": 0.0907,
+      "n_draws": 1000
+    },
+    "rvol": {
+      "ci95": [
+        -0.2457,
+        0.3131
+      ],
+      "median": 0.0333,
+      "n_draws": 1000
+    },
+    "coverank": {
+      "ci95": [
+        -0.2152,
+        0.3879
+      ],
+      "median": 0.0812,
+      "n_draws": 1000
+    }
+  },
+  "block_bootstrap_120d_blocks": {
+    "avgcorr": {
+      "ci95": [
+        -0.183,
+        0.381
+      ],
+      "median": 0.0657,
+      "n_draws": 1000
+    },
+    "pc1": {
+      "ci95": [
+        -0.2047,
+        0.411
+      ],
+      "median": 0.0879,
+      "n_draws": 1000
+    },
+    "rvol": {
+      "ci95": [
+        -0.2521,
+        0.3476
+      ],
+      "median": 0.0441,
+      "n_draws": 1000
+    },
+    "coverank": {
+      "ci95": [
+        -0.2078,
+        0.3905
+      ],
+      "median": 0.0799,
+      "n_draws": 1000
+    }
+  }
+}

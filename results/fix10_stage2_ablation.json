@@ -1,0 +1,182 @@
+{
+  "rule": {
+    "FULL": "1{z_AC>tau} AND 1{p_tl<alpha}, then 3/5 persistence",
+    "NO_S2": "1{z_AC>tau} only, then 3/5 persistence"
+  },
+  "tau": 1.0,
+  "alpha": 0.05,
+  "persistence": "3/5",
+  "placebo_separation": {
+    "real": {
+      "FULL": 0.186,
+      "NO_S2": 0.196
+    },
+    "phase_randomized": {
+      "FULL": 0.0,
+      "NO_S2": 0.23
+    },
+    "block_shuffle": {
+      "FULL": 0.209,
+      "NO_S2": 0.209
+    }
+  },
+  "placebo_gap": {
+    "FULL": {
+      "real_minus_phase_randomized": 0.186,
+      "real_minus_block_shuffle": -0.023
+    },
+    "NO_S2": {
+      "real_minus_phase_randomized": -0.034,
+      "real_minus_block_shuffle": -0.013
+    }
+  },
+  "real_rate_canonical": {
+    "FULL": 0.189,
+    "NO_S2": 0.197
+  },
+  "event_timing": {
+    "FULL": [
+      {
+        "event": "GFC_Lehman",
+        "sustained_pre40": 0.22,
+        "sig_pre": 0.0,
+        "timing": "none"
+      },
+      {
+        "event": "GFC_Oct2008",
+        "sustained_pre40": 0.0,
+        "sig_pre": 0.0,
+        "timing": "coincident"
+      },
+      {
+        "event": "FlashCrash2010",
+        "sustained_pre40": 0.1,
+        "sig_pre": 0.17,
+        "timing": "none"
+      },
+      {
+        "event": "USDowngrade2011",
+        "sustained_pre40": 0.44,
+        "sig_pre": 0.8,
+        "timing": "LEAD"
+      },
+      {
+        "event": "China2015",
+        "sustained_pre40": 0.0,
+        "sig_pre": 0.0,
+        "timing": "coincident"
+      },
+      {
+        "event": "Jan2016",
+        "sustained_pre40": 1.0,
+        "sig_pre": 1.0,
+        "timing": "LEAD"
+      },
+      {
+        "event": "Volmageddon2018",
+        "sustained_pre40": 0.78,
+        "sig_pre": 1.0,
+        "timing": "LEAD"
+      },
+      {
+        "event": "Q4_2018",
+        "sustained_pre40": 0.33,
+        "sig_pre": 0.6,
+        "timing": "LEAD"
+      },
+      {
+        "event": "COVID2020",
+        "sustained_pre40": 0.0,
+        "sig_pre": 0.4,
+        "timing": "none"
+      },
+      {
+        "event": "Jun2022",
+        "sustained_pre40": 0.5,
+        "sig_pre": 0.17,
+        "timing": "coincident"
+      },
+      {
+        "event": "Sep2022",
+        "sustained_pre40": 0.0,
+        "sig_pre": 0.0,
+        "timing": "none"
+      }
+    ],
+    "NO_S2": [
+      {
+        "event": "GFC_Lehman",
+        "sustained_pre40": 0.22,
+        "sig_pre": 0.0,
+        "timing": "none"
+      },
+      {
+        "event": "GFC_Oct2008",
+        "sustained_pre40": 0.0,
+        "sig_pre": 0.0,
+        "timing": "coincident"
+      },
+      {
+        "event": "FlashCrash2010",
+        "sustained_pre40": 0.1,
+        "sig_pre": 0.17,
+        "timing": "none"
+      },
+      {
+        "event": "USDowngrade2011",
+        "sustained_pre40": 0.67,
+        "sig_pre": 0.8,
+        "timing": "LEAD"
+      },
+      {
+        "event": "China2015",
+        "sustained_pre40": 0.0,
+        "sig_pre": 0.0,
+        "timing": "coincident"
+      },
+      {
+        "event": "Jan2016",
+        "sustained_pre40": 1.0,
+        "sig_pre": 1.0,
+        "timing": "LEAD"
+      },
+      {
+        "event": "Volmageddon2018",
+        "sustained_pre40": 0.78,
+        "sig_pre": 1.0,
+        "timing": "LEAD"
+      },
+      {
+        "event": "Q4_2018",
+        "sustained_pre40": 0.33,
+        "sig_pre": 0.6,
+        "timing": "LEAD"
+      },
+      {
+        "event": "COVID2020",
+        "sustained_pre40": 0.0,
+        "sig_pre": 0.4,
+        "timing": "none"
+      },
+      {
+        "event": "Jun2022",
+        "sustained_pre40": 0.5,
+        "sig_pre": 0.17,
+        "timing": "coincident"
+      },
+      {
+        "event": "Sep2022",
+        "sustained_pre40": 0.0,
+        "sig_pre": 0.0,
+        "timing": "none"
+      }
+    ]
+  },
+  "timing_labels_changed": {},
+  "timing_identical": true,
+  "n_lead": {
+    "FULL": 4,
+    "NO_S2": 4
+  },
+  "finding": "Removing the localization stage leaves the event-timing split unchanged. The stage remains load-bearing for the placebo control: without it the phase-randomized rate rises from 0.0 to 0.23, collapsing the real-versus-placebo gap from 0.186 to -0.034."
+}

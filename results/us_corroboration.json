@@ -1,0 +1,363 @@
+{
+  "panel": {
+    "N": 66,
+    "T": 4528,
+    "WN": 1.818,
+    "span": [
+      "2007-01-04",
+      "2024-12-30"
+    ],
+    "n_windows": 882,
+    "universe": [
+      "AAPL",
+      "ABT",
+      "ADBE",
+      "AMGN",
+      "AMT",
+      "AXP",
+      "BA",
+      "BAC",
+      "BK",
+      "BMY",
+      "C",
+      "CAT",
+      "CL",
+      "COP",
+      "COST",
+      "CSCO",
+      "CVX",
+      "DE",
+      "DIS",
+      "DUK",
+      "EMR",
+      "FDX",
+      "GE",
+      "GILD",
+      "GS",
+      "HAL",
+      "HD",
+      "HON",
+      "IBM",
+      "INTC",
+      "JNJ",
+      "JPM",
+      "KMB",
+      "KO",
+      "LLY",
+      "LOW",
+      "MCD",
+      "MDT",
+      "MMM",
+      "MO",
+      "MRK",
+      "MS",
+      "MSFT",
+      "NEE",
+      "NKE",
+      "ORCL",
+      "PEP",
+      "PFE",
+      "PG",
+      "PNC",
+      "QCOM",
+      "SBUX",
+      "SLB",
+      "SO",
+      "SPG",
+      "T",
+      "TGT",
+      "TXN",
+      "UNH",
+      "UNP",
+      "UPS",
+      "USB",
+      "VZ",
+      "WFC",
+      "WMT",
+      "XOM"
+    ],
+    "seed": 7
+  },
+  "placebo": {
+    "frozen_sign": {
+      "real": 0.214,
+      "phase_rand": 0.237,
+      "block_shuffle": 0.212
+    },
+    "hardened_2_3": {
+      "real": 0.198,
+      "phase_rand": 0.002,
+      "block_shuffle": 0.207
+    },
+    "hardened_3_5": {
+      "real": 0.186,
+      "phase_rand": 0.0,
+      "block_shuffle": 0.209
+    },
+    "hardened_5_10": {
+      "real": 0.205,
+      "phase_rand": 0.0,
+      "block_shuffle": 0.215
+    }
+  },
+  "events": [
+    {
+      "event": "GFC_Lehman",
+      "frag_pct": 51.0,
+      "sustained": 0.0,
+      "sig_pre": 0.0,
+      "zac_pre": -0.06,
+      "zac_coin": -0.42,
+      "timing": "none"
+    },
+    {
+      "event": "GFC_Oct2008",
+      "frag_pct": 50.0,
+      "sustained": 0.0,
+      "sig_pre": 0.0,
+      "zac_pre": -1.37,
+      "zac_coin": 0.29,
+      "timing": "coincident"
+    },
+    {
+      "event": "FlashCrash2010",
+      "frag_pct": 58.0,
+      "sustained": 0.1,
+      "sig_pre": 0.17,
+      "zac_pre": -0.06,
+      "zac_coin": 0.28,
+      "timing": "none"
+    },
+    {
+      "event": "USDowngrade2011",
+      "frag_pct": 88.0,
+      "sustained": 0.44,
+      "sig_pre": 0.8,
+      "zac_pre": 1.22,
+      "zac_coin": -2.03,
+      "timing": "LEAD"
+    },
+    {
+      "event": "China2015",
+      "frag_pct": 0.0,
+      "sustained": 0.0,
+      "sig_pre": 0.0,
+      "zac_pre": -1.8,
+      "zac_coin": 3.86,
+      "timing": "coincident"
+    },
+    {
+      "event": "Jan2016",
+      "frag_pct": 88.0,
+      "sustained": 1.0,
+      "sig_pre": 1.0,
+      "zac_pre": 1.25,
+      "zac_coin": 0.7,
+      "timing": "LEAD"
+    },
+    {
+      "event": "Volmageddon2018",
+      "frag_pct": 93.0,
+      "sustained": 0.78,
+      "sig_pre": 1.0,
+      "zac_pre": 1.73,
+      "zac_coin": 1.95,
+      "timing": "LEAD"
+    },
+    {
+      "event": "Q4_2018",
+      "frag_pct": 82.0,
+      "sustained": 0.33,
+      "sig_pre": 0.6,
+      "zac_pre": 0.99,
+      "zac_coin": 1.64,
+      "timing": "LEAD"
+    },
+    {
+      "event": "COVID2020",
+      "frag_pct": 90.0,
+      "sustained": 0.0,
+      "sig_pre": 0.4,
+      "zac_pre": 1.0,
+      "zac_coin": -6.36,
+      "timing": "none"
+    },
+    {
+      "event": "Jun2022",
+      "frag_pct": 74.0,
+      "sustained": 0.5,
+      "sig_pre": 0.17,
+      "zac_pre": 0.75,
+      "zac_coin": 1.7,
+      "timing": "coincident"
+    },
+    {
+      "event": "Sep2022",
+      "frag_pct": 60.0,
+      "sustained": 0.0,
+      "sig_pre": 0.0,
+      "zac_pre": 0.37,
+      "zac_coin": 0.45,
+      "timing": "none"
+    }
+  ],
+  "mechanism": {
+    "GFC_Lehman": {
+      "rho_med": 0.48,
+      "ci": [
+        0.27,
+        0.65
+      ],
+      "P_rho_gt_half": 0.45,
+      "label": "UNCERTAIN",
+      "prior": "coupling(credit/dealer)"
+    },
+    "GFC_Oct2008": {
+      "rho_med": 0.5,
+      "ci": [
+        0.29,
+        0.67
+      ],
+      "P_rho_gt_half": 0.51,
+      "label": "UNCERTAIN",
+      "prior": "coupling/common"
+    },
+    "FlashCrash2010": {
+      "rho_med": 0.49,
+      "ci": [
+        0.31,
+        0.64
+      ],
+      "P_rho_gt_half": 0.48,
+      "label": "UNCERTAIN",
+      "prior": "exogenous(micro)"
+    },
+    "USDowngrade2011": {
+      "rho_med": 0.51,
+      "ci": [
+        0.32,
+        0.66
+      ],
+      "P_rho_gt_half": 0.55,
+      "label": "UNCERTAIN",
+      "prior": "common(macro)"
+    },
+    "China2015": {
+      "rho_med": 0.49,
+      "ci": [
+        0.31,
+        0.66
+      ],
+      "P_rho_gt_half": 0.49,
+      "label": "UNCERTAIN",
+      "prior": "common(macro)"
+    },
+    "Jan2016": {
+      "rho_med": 0.54,
+      "ci": [
+        0.28,
+        0.7
+      ],
+      "P_rho_gt_half": 0.61,
+      "label": "UNCERTAIN",
+      "prior": "common(macro)"
+    },
+    "Volmageddon2018": {
+      "rho_med": 0.38,
+      "ci": [
+        0.15,
+        0.58
+      ],
+      "P_rho_gt_half": 0.21,
+      "label": "UNCERTAIN",
+      "prior": "coupling(vol-unwind)"
+    },
+    "Q4_2018": {
+      "rho_med": 0.44,
+      "ci": [
+        0.22,
+        0.62
+      ],
+      "P_rho_gt_half": 0.33,
+      "label": "UNCERTAIN",
+      "prior": "common(macro/liq)"
+    },
+    "COVID2020": {
+      "rho_med": 0.53,
+      "ci": [
+        0.29,
+        0.68
+      ],
+      "P_rho_gt_half": 0.55,
+      "label": "UNCERTAIN",
+      "prior": "exogenous(pandemic)"
+    },
+    "Jun2022": {
+      "rho_med": 0.47,
+      "ci": [
+        0.29,
+        0.64
+      ],
+      "P_rho_gt_half": 0.42,
+      "label": "UNCERTAIN",
+      "prior": "common(rates)"
+    },
+    "Sep2022": {
+      "rho_med": 0.5,
+      "ci": [
+        0.29,
+        0.65
+      ],
+      "P_rho_gt_half": 0.49,
+      "label": "UNCERTAIN",
+      "prior": "common(rates)"
+    }
+  },
+  "c2": {
+    "n_pre": 56,
+    "n_matched": 465,
+    "composite": 0.623,
+    "avgcorr": 0.541,
+    "pc1": 0.529,
+    "rvol": 0.587,
+    "coverank": 0.539
+  },
+  "c3": {
+    "H0": {
+      "composite": 0.709,
+      "avgcorr": 0.682,
+      "pc1": 0.675,
+      "rvol": 0.667
+    },
+    "H10": {
+      "composite": 0.593,
+      "avgcorr": 0.588,
+      "pc1": 0.566,
+      "rvol": 0.605
+    },
+    "H20": {
+      "composite": 0.682,
+      "avgcorr": 0.466,
+      "pc1": 0.479,
+      "rvol": 0.56
+    },
+    "H30": {
+      "composite": 0.605,
+      "avgcorr": 0.42,
+      "pc1": 0.43,
+      "rvol": 0.552
+    },
+    "H40": {
+      "composite": 0.66,
+      "avgcorr": 0.425,
+      "pc1": 0.434,
+      "rvol": 0.544
+    },
+    "H60": {
+      "composite": 0.614,
+      "avgcorr": 0.426,
+      "pc1": 0.413,
+      "rvol": 0.543
+    }
+  }
+}

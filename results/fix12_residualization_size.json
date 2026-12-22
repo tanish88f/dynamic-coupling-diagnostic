@@ -1,0 +1,115 @@
+{
+  "W": 120,
+  "surrogates": 40,
+  "replications": 200,
+  "seed": 7,
+  "alpha": 0.05,
+  "panel": "independent AR(1) columns, so every rejection is a false positive",
+  "rows": [
+    {
+      "N": 12,
+      "W_over_N": 10.0,
+      "phi": 0.0,
+      "released": 1.0,
+      "corrected": 0.055
+    },
+    {
+      "N": 12,
+      "W_over_N": 10.0,
+      "phi": 0.3,
+      "released": 1.0,
+      "corrected": 0.05
+    },
+    {
+      "N": 12,
+      "W_over_N": 10.0,
+      "phi": 0.8,
+      "released": 0.485,
+      "corrected": 0.01
+    },
+    {
+      "N": 24,
+      "W_over_N": 5.0,
+      "phi": 0.0,
+      "released": 1.0,
+      "corrected": 0.025
+    },
+    {
+      "N": 24,
+      "W_over_N": 5.0,
+      "phi": 0.3,
+      "released": 1.0,
+      "corrected": 0.04
+    },
+    {
+      "N": 24,
+      "W_over_N": 5.0,
+      "phi": 0.8,
+      "released": 0.0,
+      "corrected": 0.04
+    },
+    {
+      "N": 36,
+      "W_over_N": 3.33,
+      "phi": 0.0,
+      "released": 0.995,
+      "corrected": 0.08
+    },
+    {
+      "N": 36,
+      "W_over_N": 3.33,
+      "phi": 0.3,
+      "released": 0.02,
+      "corrected": 0.025
+    },
+    {
+      "N": 36,
+      "W_over_N": 3.33,
+      "phi": 0.8,
+      "released": 0.0,
+      "corrected": 0.035
+    },
+    {
+      "N": 48,
+      "W_over_N": 2.5,
+      "phi": 0.0,
+      "released": 0.025,
+      "corrected": 0.055
+    },
+    {
+      "N": 48,
+      "W_over_N": 2.5,
+      "phi": 0.3,
+      "released": 0.015,
+      "corrected": 0.065
+    },
+    {
+      "N": 48,
+      "W_over_N": 2.5,
+      "phi": 0.8,
+      "released": 0.05,
+      "corrected": 0.07
+    },
+    {
+      "N": 60,
+      "W_over_N": 2.0,
+      "phi": 0.0,
+      "released": 0.015,
+      "corrected": 0.03
+    },
+    {
+      "N": 60,
+      "W_over_N": 2.0,
+      "phi": 0.3,
+      "released": 0.025,
+      "corrected": 0.02
+    },
+    {
+      "N": 60,
+      "W_over_N": 2.0,
+      "phi": 0.8,
+      "released": 0.025,
+      "corrected": 0.03
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "config": {
+    "N": 62,
+    "gamma": 0.1,
+    "h": 20,
+    "m_grid": [
+      0.0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5
+    ]
+  },
+  "single_mode_misalignment": {
+    "slope_c_h_by_angle_deg": {
+      "0": 65.4399,
+      "10": 65.0585,
+      "20": 63.8997,
+      "30": 61.9217,
+      "40": 59.0632,
+      "45": 57.2839,
+      "50": 55.2643,
+      "60": 50.5151,
+      "70": 44.9431,
+      "80": 38.8969,
+      "89": 34.231
+    },
+    "sign_flip_angle_deg": null,
+    "attenuation_at_45deg": 0.125,
+    "attenuation_at_empirical_median": 0.264
+  },
+  "adversarial_random_multimode": {
+    "n_draws": 200,
+    "frac_slope_nonpositive": 0.0,
+    "min_slope": 37.355,
+    "median_slope": 48.151
+  },
+  "stability_enforced_regimes": {
+    "near_degenerate": {
+      "stable_draws": 120,
+      "frac_slope_nonpositive": 0.0,
+      "min_slope": 52.43
+    },
+    "asym_skew_0.25": {
+      "stable_draws": 120,
+      "frac_slope_nonpositive": 0.0,
+      "min_slope": 32.41
+    },
+    "asym_skew_0.5": {
+      "stable_draws": 120,
+      "frac_slope_nonpositive": 0.0,
+      "min_slope": 19.05
+    }
+  },
+  "empirical_window_angles": {
+    "median": 64.4,
+    "p90": 82.0,
+    "n_windows": 882
+  }
+}

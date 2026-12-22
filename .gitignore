@@ -1,0 +1,14 @@
+__pycache__/
+.venv/
+venv/
+.pytest_cache/
+*.aux
+*.log
+*.out
+*.blg
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+# Yahoo Finance prices and returns are not redistributed
+results/us_full_bundle_local*.npz

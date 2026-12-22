@@ -1,0 +1,75 @@
+{
+  "benchmark_equalweight": {
+    "ann_sharpe": 0.453,
+    "max_drawdown": -0.586
+  },
+  "long_flat_strategy": {
+    "ann_sharpe": 0.371,
+    "max_drawdown": -0.562,
+    "time_in_market": 0.819,
+    "turnover_frac_days": 0.0071,
+    "n_switches": 32
+  },
+  "per_event_differential": {
+    "Volmageddon2018": {
+      "window": [
+        "2018-01-29",
+        "2018-03-19"
+      ],
+      "strat_ret": 0.0,
+      "bench_ret": -0.0704,
+      "differential": 0.0704,
+      "avoided_drawdown": true
+    },
+    "Jan2016": {
+      "window": [
+        "2016-01-12",
+        "2016-03-02"
+      ],
+      "strat_ret": 0.0241,
+      "bench_ret": 0.0278,
+      "differential": -0.0037,
+      "avoided_drawdown": false
+    },
+    "USDowngrade2011": {
+      "window": [
+        "2011-08-01",
+        "2011-09-19"
+      ],
+      "strat_ret": 0.0187,
+      "bench_ret": -0.0644,
+      "differential": 0.0831,
+      "avoided_drawdown": true
+    },
+    "Q4_2018": {
+      "window": [
+        "2018-12-17",
+        "2019-02-06"
+      ],
+      "strat_ret": 0.0408,
+      "bench_ret": 0.0471,
+      "differential": -0.0063,
+      "avoided_drawdown": false
+    },
+    "COVID2020": {
+      "window": [
+        "2020-03-16",
+        "2020-05-04"
+      ],
+      "strat_ret": -0.0051,
+      "bench_ret": -0.0051,
+      "differential": 0.0,
+      "avoided_drawdown": false
+    },
+    "GFC_Lehman": {
+      "window": [
+        "2008-09-08",
+        "2008-10-24"
+      ],
+      "strat_ret": -0.2958,
+      "bench_ret": -0.2958,
+      "differential": 0.0,
+      "avoided_drawdown": false
+    }
+  }
+}

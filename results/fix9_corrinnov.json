@@ -1,0 +1,287 @@
+{
+  "construction": "Correlated-innovation (diagonal-VAR) surrogate: per-asset AR(1) coefficients and the contemporaneous innovation covariance are held fixed; innovation rows are resampled i.i.d. over time; the panel is regenerated through the diagonal operator. The population dynamic operator is exactly diagonal, so there is no cross-lagged coupling, while cross-sectional correlation and own-lag persistence match the source panel.",
+  "surrogate_count": 60,
+  "alpha": 0.05,
+  "seed": 11,
+  "validation": {
+    "sigma_offdiag_relative_error": 0.049023581420214776,
+    "mean_abs_corr_source": 0.4283151790036715,
+    "mean_abs_corr_surrogate": 0.4178129050502802,
+    "ar1_cross_sectional_corr": 0.9101549380413012,
+    "mean_ar1_source": -0.058627642577490695,
+    "mean_ar1_surrogate": -0.04896815900564935
+  },
+  "panels": [
+    {
+      "panel": "real",
+      "shift": {
+        "systemic_rate": 0.1836734693877551,
+        "per_window_significance_rate": 0.9648526077097506,
+        "n_windows": 882
+      },
+      "ci": {
+        "systemic_rate": 0.0,
+        "per_window_significance_rate": 0.0,
+        "n_windows": 882
+      }
+    },
+    {
+      "panel": "correlated-innovation #1",
+      "shift": {
+        "systemic_rate": 0.26643990929705214,
+        "per_window_significance_rate": 1.0,
+        "n_windows": 882
+      },
+      "ci": {
+        "systemic_rate": 0.0,
+        "per_window_significance_rate": 0.0,
+        "n_windows": 882
+      }
+    },
+    {
+      "panel": "correlated-innovation #2",
+      "shift": {
+        "systemic_rate": 0.24149659863945577,
+        "per_window_significance_rate": 1.0,
+        "n_windows": 882
+      },
+      "ci": {
+        "systemic_rate": 0.0,
+        "per_window_significance_rate": 0.0,
+        "n_windows": 882
+      }
+    },
+    {
+      "panel": "correlated-innovation #3",
+      "shift": {
+        "systemic_rate": 0.20634920634920634,
+        "per_window_significance_rate": 1.0,
+        "n_windows": 882
+      },
+      "ci": {
+        "systemic_rate": 0.0,
+        "per_window_significance_rate": 0.0,
+        "n_windows": 882
+      }
+    },
+    {
+      "panel": "coupling-frozen",
+      "shift": {
+        "systemic_rate": 0.23922902494331066,
+        "per_window_significance_rate": 1.0,
+        "n_windows": 882
+      },
+      "ci": {
+        "systemic_rate": 0.0,
+        "per_window_significance_rate": 0.0,
+        "n_windows": 882
+      }
+    }
+  ],
+  "synthetic": {
+    "genuine_coupling": {
+      "shift": {
+        "systemic_rate": 0.65625,
+        "per_window_significance_rate": 1.0,
+        "n_windows": 96
+      },
+      "ci": {
+        "systemic_rate": 0.0,
+        "per_window_significance_rate": 0.0,
+        "n_windows": 96
+      }
+    },
+    "idiosyncratic": {
+      "shift": {
+        "systemic_rate": 0.0,
+        "per_window_significance_rate": 0.020833333333333332,
+        "n_windows": 96
+      },
+      "ci": {
+        "systemic_rate": 0.0,
+        "per_window_significance_rate": 0.0,
+        "n_windows": 96
+      }
+    }
+  },
+  "pivotality_scan": [
+    {
+      "W": 120,
+      "n": 60,
+      "W_over_n": 2.0,
+      "tl_observed": 3.1386,
+      "tl_shift_mean": 1.3937,
+      "tl_corr_innov_mean": 6.2919,
+      "p_shift": 0.0,
+      "p_corr_innov": 1.0
+    },
+    {
+      "W": 120,
+      "n": 30,
+      "W_over_n": 4.0,
+      "tl_observed": 1.454,
+      "tl_shift_mean": 0.6249,
+      "tl_corr_innov_mean": 1.7504,
+      "p_shift": 0.0,
+      "p_corr_innov": 0.875
+    },
+    {
+      "W": 120,
+      "n": 15,
+      "W_over_n": 8.0,
+      "tl_observed": 0.4558,
+      "tl_shift_mean": 0.3709,
+      "tl_corr_innov_mean": 1.6006,
+      "p_shift": 0.025,
+      "p_corr_innov": 1.0
+    },
+    {
+      "W": 240,
+      "n": 30,
+      "W_over_n": 8.0,
+      "tl_observed": 0.856,
+      "tl_shift_mean": 0.3972,
+      "tl_corr_innov_mean": 1.2599,
+      "p_shift": 0.0,
+      "p_corr_innov": 0.975
+    },
+    {
+      "W": 480,
+      "n": 60,
+      "W_over_n": 8.0,
+      "tl_observed": 1.268,
+      "tl_shift_mean": 0.4405,
+      "tl_corr_innov_mean": 1.8624,
+      "p_shift": 0.0,
+      "p_corr_innov": 1.0
+    },
+    {
+      "W": 480,
+      "n": 30,
+      "W_over_n": 16.0,
+      "tl_observed": 0.5476,
+      "tl_shift_mean": 0.2833,
+      "tl_corr_innov_mean": 1.178,
+      "p_shift": 0.0,
+      "p_corr_innov": 1.0
+    }
+  ],
+  "statistic_decomposition": [
+    {
+      "W": 120,
+      "n": 60,
+      "W_over_n": 2.0,
+      "tl": {
+        "observed": 3.1386,
+        "p_shift": 0.0,
+        "p_corr_innov": 1.0
+      },
+      "froQ": {
+        "observed": 13.8238,
+        "p_shift": 0.0,
+        "p_corr_innov": 1.0
+      },
+      "froF": {
+        "observed": 13.843,
+        "p_shift": 0.0,
+        "p_corr_innov": 1.0
+      }
+    },
+    {
+      "W": 120,
+      "n": 30,
+      "W_over_n": 4.0,
+      "tl": {
+        "observed": 1.454,
+        "p_shift": 0.0,
+        "p_corr_innov": 0.825
+      },
+      "froQ": {
+        "observed": 5.5516,
+        "p_shift": 0.0,
+        "p_corr_innov": 0.825
+      },
+      "froF": {
+        "observed": 5.5767,
+        "p_shift": 0.0,
+        "p_corr_innov": 0.825
+      }
+    },
+    {
+      "W": 240,
+      "n": 30,
+      "W_over_n": 8.0,
+      "tl": {
+        "observed": 0.856,
+        "p_shift": 0.0,
+        "p_corr_innov": 1.0
+      },
+      "froQ": {
+        "observed": 4.1559,
+        "p_shift": 0.0,
+        "p_corr_innov": 0.475
+      },
+      "froF": {
+        "observed": 4.1818,
+        "p_shift": 0.0,
+        "p_corr_innov": 0.45
+      }
+    },
+    {
+      "W": 480,
+      "n": 60,
+      "W_over_n": 8.0,
+      "tl": {
+        "observed": 1.268,
+        "p_shift": 0.0,
+        "p_corr_innov": 0.975
+      },
+      "froQ": {
+        "observed": 6.2179,
+        "p_shift": 0.0,
+        "p_corr_innov": 0.375
+      },
+      "froF": {
+        "observed": 6.2391,
+        "p_shift": 0.0,
+        "p_corr_innov": 0.3
+      }
+    },
+    {
+      "W": 480,
+      "n": 30,
+      "W_over_n": 16.0,
+      "tl": {
+        "observed": 0.5476,
+        "p_shift": 0.0,
+        "p_corr_innov": 1.0
+      },
+      "froQ": {
+        "observed": 3.0521,
+        "p_shift": 0.0,
+        "p_corr_innov": 0.425
+      },
+      "froF": {
+        "observed": 3.081,
+        "p_shift": 0.0,
+        "p_corr_innov": 0.425
+      }
+    }
+  ],
+  "decomposition_finding": "The eigenvector selection in tl, not the b_q projection, is what destroys pivotality. Removing the projection alone (froQ) changes almost nothing, while removing the eigenvector selection (froF, the plain off-diagonal Frobenius energy) moves the correlated-innovation p-value away from its degenerate value: at W/n >= 8 it falls to 0.300-0.450 against 0.975-1.000 for tl. The simpler statistic is therefore not yet powerful against this null, and at the paper's operating ratio W/n of about 2 it is still degenerate, but it is no longer uninformative, which identifies eigenvector selection as the specific obstacle a pivotal statistic must avoid.",
+  "recalibration_verdict": "FAILED. Substituting the correlated-innovation surrogate for circular shifts gives a test with size 0 and power 0: the per-window significance rate is 0.000 on every panel tested, including the synthetic genuine-coupling panel. The cause is that tl is not pivotal with respect to the surrogate mechanism. tl projects out the leading contemporaneous direction bq, which on a coupled panel carries much of the coupling energy, while the leading eigenvector of a diagonal-operator surrogate's fitted operator aligns with that surrogate's largest estimation-noise direction. The pivotality scan shows the correlated-innovation ensemble mean exceeds the observed tl at every W/n from 2 to 16, so this is a property of the statistic rather than of the marginal sample size. A pivotal localization statistic is a prerequisite for calibrating against this null.",
+  "summary": {
+    "real_shift": 0.1836734693877551,
+    "real_ci": 0.0,
+    "corr_innov_null_shift_mean": 0.238,
+    "corr_innov_null_ci_mean": 0.0,
+    "corr_innov_null_shift_perwindow_mean": 1.0,
+    "corr_innov_null_ci_perwindow_mean": 0.0,
+    "coupling_frozen_shift": 0.23922902494331066,
+    "coupling_frozen_ci": 0.0,
+    "synthetic_genuine_shift": 0.65625,
+    "synthetic_genuine_ci": 0.0,
+    "synthetic_idio_shift": 0.0,
+    "synthetic_idio_ci": 0.0
+  }
+}

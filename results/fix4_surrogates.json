@@ -1,0 +1,26 @@
+{
+  "surrogates": [
+    {
+      "name": "real",
+      "rate": 0.186,
+      "preserves": "everything (observed panel)"
+    },
+    {
+      "name": "phase-randomized",
+      "rate": 0.0,
+      "preserves": "per-column marginal autocovariance; destroys all cross-asset structure"
+    },
+    {
+      "name": "block-shuffle (L=10)",
+      "rate": 0.209,
+      "preserves": "within-block (<=10 day) dynamics: short-lag autocorr AND coupling; destroys long-range order"
+    },
+    {
+      "name": "coupling-frozen",
+      "rate": 0.232,
+      "preserves": "contemporaneous covariance Sigma_X exactly; destroys ALL serial dependence (own-lag and cross-lag)"
+    }
+  ],
+  "sigma_X_max_abs_error_coupling_frozen": 2.6020852139652106e-18,
+  "interpretation": "If coupling-frozen ~ 0 while block-shuffle ~ real, the leakage is driven by preserved SHORT-RANGE DYNAMICS (the 10-day blocks retain real lag-structure), not by contemporaneous coupling; the surrogate then controls the coupling-without-dynamics null. If coupling-frozen ~ block-shuffle, the test does not control contemporaneous coupling."
+}

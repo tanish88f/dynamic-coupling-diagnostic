@@ -1,0 +1,27 @@
+{
+  "rule": "sig(pre) > 0.4 and mean z_AC(pre) > 0.7 over trading days [-30, -5]",
+  "n_events": 11,
+  "n_lead": 4,
+  "lead_events": [
+    "USDowngrade2011",
+    "Jan2016",
+    "Volmageddon2018",
+    "Q4_2018"
+  ],
+  "base_rate_all_days": 0.195,
+  "n_days": 4318,
+  "base_rate_calm_days": 0.155,
+  "n_calm_days": 3156,
+  "circular_shift": {
+    "n_offsets": 4317,
+    "mean_leads": 2.14,
+    "p_at_least_observed": 0.146
+  },
+  "fisher_exogenous": {
+    "lead_exogenous": 0,
+    "n_exogenous": 3,
+    "lead_other": 4,
+    "n_other": 8,
+    "p_one_sided": 0.212
+  }
+}

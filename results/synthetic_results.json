@@ -1,0 +1,51 @@
+{
+  "config": {
+    "N": 60,
+    "T": 600,
+    "TSTAR": 487,
+    "W": 120,
+    "STEP": 5,
+    "NSUR": 40,
+    "NREAL": 16,
+    "ALPHA": 0.05,
+    "KM": [
+      3,
+      5
+    ],
+    "SEED": 7
+  },
+  "table_locfix": {
+    "phase_rand_placebo_systemic_rate": {
+      "sign": 0.292,
+      "surrogate": 0.0
+    },
+    "idiosyncratic_false_systemic_rate": {
+      "sign": 0.416,
+      "surrogate": 0.006
+    },
+    "genuine_vs_idiosyncratic_AUC": {
+      "sign": 0.705,
+      "surrogate": 1.0
+    }
+  },
+  "table_retain": {
+    "genuine_vs_control": 1.0,
+    "genuine_vs_vol_only": 1.0,
+    "genuine_vs_memoryless": 1.0,
+    "genuine_vs_idiosyncratic": 1.0,
+    "genuine_vs_common_strong": 1.0,
+    "genuine_vs_static_corr": 1.0
+  },
+  "table_confusion": {
+    "genuine": 0.25,
+    "idiosyncratic": -0.01,
+    "common_strong": 0.77,
+    "common_weak": 0.67,
+    "vol_only": 0.06,
+    "static_corr": 0.55,
+    "memoryless": 0.05,
+    "vol_target": 0.26,
+    "dealer_gamma": 0.27,
+    "control": 0.01
+  }
+}
