@@ -129,9 +129,10 @@ tests/         numerical checks of the theorems and of the released results
 [CHANGES.md](CHANGES.md) lists what was corrected in each version.
 
 To cite the paper: Singh, T. (2026). *Dynamic Coupling and Forward Diversification in Equity Markets: A Surrogate-Calibrated Operator Diagnostic*. Preprint.
-[doi.org/10.6084/m9.figshare.35468986](https://doi.org/10.6084/m9.figshare.35468986)
+https://github.com/tanish88f/dynamic-coupling-diagnostic
 
-To cite this release of the code: [doi.org/10.6084/m9.figshare.35468989](https://doi.org/10.6084/m9.figshare.35468989). See also
+DOIs are reserved for the paper (10.6084/m9.figshare.35468986) and the code (10.6084/m9.figshare.35468989). They are not active yet,
+so please cite this repository for now. See also
 [CITATION.cff](CITATION.cff).
 
 ---
