@@ -143,6 +143,10 @@ if f12:
         present(" & ".join(f"${r[k]:.3f}$" for k in ("released", "corrected")
                            for r in f12["rows"] if r["N"] == n))
         for n in (12, 24, 36, 48, 60)))
+f14 = loadj("fix14_wraparound_size.json")
+if f14:
+    chk("fix14 wrap-around table", all(
+        present(" & ".join(f"${r[k]:.3f}$" for r in f14["rows"])) for k in ("correlation", "released", "refit")))
 if f10:
     ps = f10["placebo_separation"]; pg = f10["placebo_gap"]
     chk("fix10 placebo gap collapses without stage 2 (+0.186 -> -0.034)",

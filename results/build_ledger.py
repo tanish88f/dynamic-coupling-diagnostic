@@ -89,6 +89,7 @@ add_json("fix9_corrinnov.json", "fix9", "regenerated")
 add_json("fix10_stage2_ablation.json", "fix10", "verified-exact")
 add_json("fix11_event_base_rate.json", "fix11", "verified-exact")
 add_json("fix13_rho_factors.json", "fix13", "verified-exact")
+add_json("fix14_wraparound_size.json", "fix14", "regenerated")
 for row in json.load(open(os.path.join(HERE, "fix13_rho_factors.json"), encoding="utf-8"))["by_number_of_baskets"]:
     for k in ("p10", "median", "p90"):
         rows.append((f"fix13.baskets_{row['K']}.{k}", row[k], "results/fix13_rho_factors.json",

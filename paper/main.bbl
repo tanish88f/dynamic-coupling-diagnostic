@@ -1,4 +1,4 @@
-\begin{thebibliography}{17}
+\begin{thebibliography}{22}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -73,6 +73,14 @@ Francis~X. Diebold and Kamil Y{\i}lmaz.
   2014.
 \newblock \doi{10.1016/j.jeconom.2014.04.012}.
 
+\bibitem[Diks et~al.(2019)Diks, Hommes, and Wang]{diks2019}
+Cees Diks, Cars Hommes, and Juanxi Wang.
+\newblock Critical slowing down as an early warning signal for financial
+  crises?
+\newblock \emph{Empirical Economics}, 57\penalty0 (4):\penalty0 1201--1228,
+  2019.
+\newblock \doi{10.1007/s00181-018-1527-3}.
+
 \bibitem[Fan et~al.(2013)Fan, Liao, and Mincheva]{fan2013poet}
 Jianqing Fan, Yuan Liao, and Martina Mincheva.
 \newblock Large covariance estimation by thresholding principal orthogonal
@@ -95,6 +103,18 @@ Sanford~J. Grossman and Merton~H. Miller.
   1988.
 \newblock \doi{10.1111/j.1540-6261.1988.tb04594.x}.
 
+\bibitem[Guttal et~al.(2016)Guttal, Raghavendra, Goel, and Hoarau]{guttal2016}
+Vishwesha Guttal, Srinivas Raghavendra, Nikunj Goel, and Quentin Hoarau.
+\newblock Lack of critical slowing down suggests that financial meltdowns are
+  not critical transitions, yet rising variability could signal systemic risk.
+\newblock \emph{PLoS ONE}, 11\penalty0 (1):\penalty0 e0144198, 2016.
+\newblock \doi{10.1371/journal.pone.0144198}.
+
+\bibitem[Harris(2020)]{harris2020}
+Kenneth~D. Harris.
+\newblock A shift test for independence in generic time series, 2020.
+\newblock arXiv:2012.06862.
+
 \bibitem[K{\"u}nsch(1989)]{kunsch1989}
 Hans~R. K{\"u}nsch.
 \newblock The jackknife and the bootstrap for general stationary observations.
@@ -107,6 +127,13 @@ Erich~L. Lehmann and Joseph~P. Romano.
 \newblock \emph{Testing Statistical Hypotheses}.
 \newblock Springer, New York, 3 edition, 2005.
 \newblock \doi{10.1007/0-387-27605-X}.
+
+\bibitem[Manski(1993)]{manski1993}
+Charles~F. Manski.
+\newblock Identification of endogenous social effects: The reflection problem.
+\newblock \emph{The Review of Economic Studies}, 60\penalty0 (3):\penalty0
+  531--542, 1993.
+\newblock \doi{10.2307/2298123}.
 
 \bibitem[May et~al.(2008)May, Levin, and Sugihara]{may2008}
 Robert~M. May, Simon~A. Levin, and George Sugihara.
@@ -129,5 +156,15 @@ Marten Scheffer, Jordi Bascompte, William~A. Brock, Victor Brovkin, Stephen~R.
 \newblock Early-warning signals for critical transitions.
 \newblock \emph{Nature}, 461\penalty0 (7260):\penalty0 53--59, 2009.
 \newblock \doi{10.1038/nature08227}.
+
+\bibitem[Theiler et~al.(1992)Theiler, Eubank, Longtin, Galdrikian, and
+  Farmer]{theiler1992}
+James Theiler, Stephen Eubank, Andr{\'e} Longtin, Bryan Galdrikian, and
+  J.~Doyne Farmer.
+\newblock Testing for nonlinearity in time series: The method of surrogate
+  data.
+\newblock \emph{Physica D: Nonlinear Phenomena}, 58\penalty0 (1--4):\penalty0
+  77--94, 1992.
+\newblock \doi{10.1016/0167-2789(92)90102-S}.
 
 \end{thebibliography}

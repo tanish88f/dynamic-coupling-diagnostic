@@ -1,5 +1,10 @@
 # Changes
 
+Later, same version: Theorem 3 no longer claims size control close to a unit root (new study
+`analysis/fix14_wraparound_size.py`); Theorem 1 gained a long-horizon limit, Theorem 2 the lag at which the twins
+differ, and Theorem 4 a sharper bound; the abstract no longer says that "no scalar summary" identifies the mechanism
+and no longer attributes the 66-stock results to the 62-stock panel.
+
 ## 1.2 (December 2026)
 
 The paper was rewritten, set in two columns and shortened from 39 to 9 pages, with seven new figures. While

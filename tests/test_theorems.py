@@ -89,14 +89,80 @@ def test_theorem4_common_factor_operator():
 
 @pytest.mark.parametrize("seed", range(5))
 def test_theorem4a_lower_bound(seed):
-    """rho >= 1 - 4 beta / (1 - beta) for one factor, at any persistence and noise level."""
+    """rho >= 2 sqrt(a) / (1 + a), a = (1 - 2 beta)(1 - beta)^2, for one factor."""
     rng = np.random.default_rng(seed)
     b = rng.uniform(0.1, 1.5, 40) * rng.choice([-1, 1], 40)
     phi, v, s2 = rng.uniform(0.1, 0.99), rng.uniform(0.1, 20), rng.uniform(0.1, 5)
     beta = (b ** 2).max() / (b @ b)
     c = phi * v / (s2 + v * (b @ b))
-    assert beta < 0.2
-    assert C.rhoB(c * np.outer(b, b) - np.eye(40)) >= 1 - 4 * beta / (1 - beta)
+    a = (1 - 2 * beta) * (1 - beta) ** 2
+    assert beta < 0.5
+    assert C.rhoB(c * np.outer(b, b) - np.eye(40)) >= 2 * np.sqrt(a) / (1 + a)
+
+
+def test_theorem4a_lower_bound_on_concentrated_loadings():
+    """The bound also holds with a few large loadings, up to beta = 1/2."""
+    rng = np.random.default_rng(11)
+    tried = 0
+    while tried < 2000:
+        n = rng.integers(3, 12)
+        b = rng.uniform(0, 1, n) ** rng.uniform(0.2, 4)
+        beta = (b ** 2).max() / (b @ b)
+        if beta >= 0.5 or np.std(b ** 2) < 1e-6:
+            continue
+        a = (1 - 2 * beta) * (1 - beta) ** 2
+        assert C.rhoB(0.5 * np.outer(b, b) / (b @ b) - np.eye(n)) >= 2 * np.sqrt(a) / (1 + a) - 1e-9
+        tried += 1
+
+
+@pytest.mark.parametrize("r", [-1.0, -0.3, 0.0, 0.8, 1.0])
+def test_theorem4b_feedback_can_give_any_value(r):
+    rng = np.random.default_rng(2)
+    u = rng.standard_normal(20)
+    u /= np.linalg.norm(u)
+    H = np.outer(u, u) - np.diag(u * u)
+    y = np.linalg.eigh(H)[1][:, -1] ** 2
+    z = y - y.mean()
+    z /= np.linalg.norm(z)
+    w = rng.standard_normal(20)
+    w -= w.mean()
+    w -= (w @ z) * z
+    w /= np.linalg.norm(w)
+    B = np.diag(-0.5 + 0.05 * (r * z + np.sqrt(1 - r ** 2) * w)) + 0.1 * H
+    assert np.abs(np.linalg.eigvals(np.eye(20) + B)).max() < 1
+    assert C.rhoB(B) == pytest.approx(r, abs=1e-9)
+
+
+def test_theorem1_long_horizon_slope():
+    """c_h tends to (2 / omega_1) sum_j omega_j / (1 - (1 + mu_j)^2)."""
+    mu2, slope = np.array([-0.5, -0.3]), np.array([-5.0, 2.0])
+    omega = np.array([1.0, 2.0, 0.7])
+
+    def capacity(x, h):
+        s = modal_variances(np.concatenate([[-x], mu2 + slope * x]), omega, h)
+        return s.sum() ** 2 / (s ** 2).sum()
+
+    limit = 2 / omega[0] * np.sum(omega[1:] / (1 - (1 + mu2) ** 2))
+    assert (capacity(1e-7, 4000) - capacity(0, 4000)) / 1e-7 == pytest.approx(limit, rel=2e-3)
+
+
+def test_theorem1_capacity_can_rise_at_a_short_horizon():
+    def capacity(m):
+        s = modal_variances(np.array([-m, -0.5 - 5 * m]), np.array([4.0, 1.0]), 2)
+        return s.sum() ** 2 / (s ** 2).sum()
+
+    assert capacity(0.0) > capacity(0.005) > capacity(0.01)
+
+
+def test_theorem2b_twin_differs_at_lag_two():
+    b = np.random.default_rng(4).uniform(-1.5, 1.5, 12)
+    phi, v, s2 = 0.9, 2.0, 0.7
+    cov = v * np.outer(b, b) + s2 * np.eye(12)
+    A = phi * v * np.outer(b, b) @ np.linalg.inv(cov)
+    kappa = v * (b @ b) / (s2 + v * (b @ b))
+    twin = np.linalg.matrix_power(A, 3) @ cov
+    assert np.allclose(twin, (phi * kappa) ** 2 * phi * v * np.outer(b, b))
+    assert kappa < 1
 
 
 def test_several_factors_lower_rho_without_feedback():

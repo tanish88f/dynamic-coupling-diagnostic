@@ -51,6 +51,6 @@
   "one_market_factor": {
     "rho_min_raw_units": 0.9998,
     "rho_min_standardized": 0.9939,
-    "smallest_margin_over_bound": 0.117
+    "smallest_margin_over_bound": 0.0016
   }
 }

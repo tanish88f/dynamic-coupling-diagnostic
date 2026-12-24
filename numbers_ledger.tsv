@@ -341,7 +341,16 @@ fix13.draws	400	results/fix13_rho_factors.json	.draws	verified-exact
 fix13.seed	7	results/fix13_rho_factors.json	.seed	verified-exact
 fix13.one_market_factor.rho_min_raw_units	0.9998	results/fix13_rho_factors.json	.one_market_factor.rho_min_raw_units	verified-exact
 fix13.one_market_factor.rho_min_standardized	0.9939	results/fix13_rho_factors.json	.one_market_factor.rho_min_standardized	verified-exact
-fix13.one_market_factor.smallest_margin_over_bound	0.117	results/fix13_rho_factors.json	.one_market_factor.smallest_margin_over_bound	verified-exact
+fix13.one_market_factor.smallest_margin_over_bound	0.0016	results/fix13_rho_factors.json	.one_market_factor.smallest_margin_over_bound	verified-exact
+fix14.W	120	results/fix14_wraparound_size.json	.W	regenerated
+fix14.N	62	results/fix14_wraparound_size.json	.N	regenerated
+fix14.seed	7	results/fix14_wraparound_size.json	.seed	regenerated
+fix14.alpha	0.05	results/fix14_wraparound_size.json	.alpha	regenerated
+fix14.replications.correlation	2000	results/fix14_wraparound_size.json	.replications.correlation	regenerated
+fix14.replications.pipeline	200	results/fix14_wraparound_size.json	.replications.pipeline	regenerated
+fix14.surrogates.correlation	99	results/fix14_wraparound_size.json	.surrogates.correlation	regenerated
+fix14.surrogates.pipeline	40	results/fix14_wraparound_size.json	.surrogates.pipeline	regenerated
+fix14.panel	independent AR(1) columns (random walk at phi = 1), so every rejection is a false alarm	results/fix14_wraparound_size.json	.panel	regenerated
 fix13.baskets_1.p10	0.999	results/fix13_rho_factors.json	by_number_of_baskets	verified-exact
 fix13.baskets_1.median	0.999	results/fix13_rho_factors.json	by_number_of_baskets	verified-exact
 fix13.baskets_1.p90	1.0	results/fix13_rho_factors.json	by_number_of_baskets	verified-exact

@@ -57,14 +57,15 @@ def main():
         share = float((b ** 2).max() / (b @ b))
         raw.append(C.rhoB(operator(np.outer(b, b), NOISE ** 2, standardize=False)))
         std.append(C.rhoB(operator(np.outer(b, b), NOISE ** 2)))
-        gap.append(raw[-1] - (1 - 4 * share / (1 - share)))
+        a = (1 - 2 * share) * (1 - share) ** 2
+        gap.append(raw[-1] - 2 * a ** 0.5 / (1 + a))
     print(f"one market-wide factor: smallest rho {min(raw):.4f} raw, {min(std):.4f} standardized; "
-          f"smallest margin over the bound {min(gap):.3f}")
+          f"smallest margin over the bound {min(gap):.4f}")
     out = {"N": N, "noise_sd": NOISE, "phi": PHI, "draws": DRAWS, "seed": SEED,
            "by_number_of_baskets": rows,
            "one_market_factor": {"rho_min_raw_units": round(float(min(raw)), 4),
                                  "rho_min_standardized": round(float(min(std)), 4),
-                                 "smallest_margin_over_bound": round(float(min(gap)), 3)}}
+                                 "smallest_margin_over_bound": round(float(min(gap)), 4)}}
     with open(os.path.join(ROOT, "results", "fix13_rho_factors.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(out, f, indent=2)
 

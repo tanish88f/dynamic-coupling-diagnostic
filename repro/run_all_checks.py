@@ -90,7 +90,8 @@ FAST = [("fix2_auc_ci.py", "fix2_auc_ci.json"),
 # Simulation studies: about seven minutes in total, so only with --slow.
 SLOW = [("../synthetic/scp_synthetic.py", "synthetic_results.json"),
         ("fix7_wn.py", "fix7_wn.json"),
-        ("fix12_residualization_size.py", "fix12_residualization_size.json")]
+        ("fix12_residualization_size.py", "fix12_residualization_size.json"),
+        ("fix14_wraparound_size.py", "fix14_wraparound_size.json")]
 # These also need the daily return matrix, which is not redistributed.
 NEEDS_RETURNS = [("fix3_alignment.py", "fix3_alignment.json"),
                  ("fix8_portfolio.py", "fix8_portfolio.json")]

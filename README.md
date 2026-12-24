@@ -1,13 +1,13 @@
 # Can a stock panel show that diversification is about to fail?
 
 I built a three-stage diagnostic for dynamic coupling between stocks, worked out what each stage can and
-cannot identify, and tested it on 62 U.S. large caps from 2007 to 2024. It does not predict crises. It gave a
-lead signal before 4 of 11 episodes, and arbitrary dates get the same signal about one time in five.
+cannot identify, and tested it on U.S. large caps from 2007 to 2024. I found no evidence that it predicts crises. On 62
+stocks it gave a lead signal before 4 of 11 episodes, and arbitrary dates get the same signal about one time in five.
 
 ![Three panels. a: five versions of the data, each with a sketch of what it keeps within a day and from one day to the next, and the share of windows labelled systemic: 18.6% for observed returns, 0% when stocks are made independent, and 21 to 24% for three controls that keep same-day correlation. b: shifting the event calendar gives two leads out of 11 most often, and four or more 15% of the time. c: resampled differences between the diagnostic's AUC and that of four simple measures; 26 to 40% of resamples fall below zero and every interval includes zero.](figures/summary.png)
 
 **a** The label disappears when the stocks are made independent, but not when only the dynamics are
-destroyed. The test detects correlation on the same day, not dynamic coupling. **b** Four leads out of eleven is an
+destroyed. The test responds to correlation on the same day and cannot separate dynamic coupling from it. **b** Four leads out of eleven is an
 ordinary result (p = 0.146). **c** No advantage over a simple risk measure is significant.
 
 The paper is [paper/main.pdf](paper/main.pdf).
@@ -41,10 +41,10 @@ Each result holds under the assumptions stated with it in the paper.
 
 | | Result |
 |---|---|
-| Theorem 1 | An exact formula for how capacity changes with the stability margin, and conditions under which it falls. It does not fall in general. |
-| Theorem 2 | Two systems can share volatility, correlation, margin and the autocorrelation of the mean while only one is coupled. A one-factor model has a feedback twin with the same covariance and the same `B`. |
-| Theorem 3 | The localization test has exact size when the stocks are independent of each other, and only then. |
-| Theorem 4 | With one slowing factor, the stage 3 statistic is at least `1 - 4b/(1 - b)`, where `b` is the largest share of one stock in the squared loadings. |
+| Theorem 1 | An exact formula for how capacity changes with the stability margin. Along the path studied it falls at all long enough horizons; at short horizons it can rise. |
+| Theorem 2 | Two systems can share volatility, correlation, margin and the autocorrelation of the mean while only one is coupled. A one-factor model has a feedback twin with the same covariance and the same `B`; the two differ from lag two on. |
+| Theorem 3 | The localization test has exact size when the stocks are independent and each series keeps its law under circular shifts. Near a unit root it can reject far too often. |
+| Theorem 4 | With one slowing factor and equal noise, the stage 3 statistic is at least `2 sqrt(a)/(1 + a)`, `a = (1 - 2b)(1 - b)^2`, where `b < 1/2` is the largest share of one stock in the squared loadings. Feedback can give it any value. |
 | Theorem 5 | If an unstable mode accounts for a small share of equity variance, no test in the stated class gains much power from equity data. |
 
 The converse of Theorem 4 fails: several slowing factors push the statistic down with no feedback at all
@@ -56,11 +56,11 @@ U.S. large caps, 4,528 trading days, 120-day windows every 5 days.
 
 | Question | Answer |
 |---|---|
-| Does the label vanish when assets are independent? | Yes: 18.6% of windows becomes 0.0%. |
+| Does the label vanish when assets are independent? | Yes: 18.6% of windows becomes 0.0% (66-stock panel). |
 | Does it isolate dynamic coupling? | No. Three controls without cross-asset dynamics beyond ten days are labelled 20.9%, 23.2% and 23.8% of the time. |
 | Does it lead crises? | 4 of 11 pre-specified episodes. Base rate 19.5% of all days; p = 0.146. |
 | Did it see 2008? | No. The prediction fixed for 2007–09 failed. |
-| Does it separate pre-event windows better than simple measures? | AUC 0.623 against 0.587 for realized volatility. Resampling 60-day blocks gives a 95% interval for the difference of −0.25 to +0.31. |
+| Does it separate pre-event windows better than simple measures? | Not significantly. AUC 0.623 against 0.587 for realized volatility. Resampling 60-day blocks gives a 95% interval for the difference of −0.25 to +0.31. |
 | Does a trading rule built on it help? | No. Long/flat Sharpe ratio 0.37 against 0.45 for buy-and-hold, before costs. |
 
 Synthetic experiments, where the truth is known, are kept separate in the paper: there the calibrated
@@ -73,9 +73,12 @@ label cuts false alarms on independent persistent series from 41.6% to 0.6%.
 - The thresholds and events were fixed before the evaluation, but were not registered with a public
   timestamp.
 - The released pipeline removes the market component before shifting. That order keeps the test's size at
-  the panel sizes used here and fails badly on small panels: with 24 independent stocks it always
-  rejects. Shift first, then residualize, if you use this elsewhere
-  ([analysis/fix12_residualization_size.py](analysis/fix12_residualization_size.py)).
+  60 stocks with little persistence and fails badly on small panels (with 24 independent stocks it can
+  always reject) and on very persistent series (at autocorrelation 0.95 and 62 independent stocks it
+  rejects 48% of the time at a nominal 5%). Shift first, then residualize, if you use this elsewhere; even
+  that order is not exact for persistent series
+  ([analysis/fix12_residualization_size.py](analysis/fix12_residualization_size.py),
+  [analysis/fix14_wraparound_size.py](analysis/fix14_wraparound_size.py)).
 - Stage 3 is uncertain for every episode, so the paper makes no claim about which mechanism caused any of
   them.
 
@@ -105,7 +108,7 @@ byte for byte, and compares the numbers in the paper with those outputs.
 | `analysis/fix2_auc_ci.py` | AUC differences and intervals | no |
 | `analysis/fix10_stage2_ablation.py` | results without stage 2 | no |
 | `analysis/fix13_rho_factors.py` | the mechanism statistic for one and for several factors | no |
-| `synthetic/scp_synthetic.py`, `analysis/fix7_wn.py`, `analysis/fix12_residualization_size.py` | simulation studies | no |
+| `synthetic/scp_synthetic.py`, `analysis/fix7_wn.py`, `analysis/fix12_residualization_size.py`, `analysis/fix14_wraparound_size.py` | simulation studies | no |
 | `replication/scp_full_us.py`, `analysis/fix3`, `fix4`, `fix8`, `fix9` | second panel (66 stocks), controls, trading rule | yes |
 
 Prices came from Yahoo Finance and are not redistributed. The repository ships window-level statistics

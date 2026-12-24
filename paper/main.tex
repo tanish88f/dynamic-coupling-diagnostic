@@ -26,18 +26,18 @@
 \maketitle
 
 \begin{abstract}
-Volatility and correlation say how much stocks move and how closely they move together. Neither says whether one
-stock's move today feeds the others tomorrow, the kind of coupling that could remove diversification just when it is
-needed. I study a three-stage diagnostic that fits a one-step linear operator to stock returns and asks whether the
-market is slowing down, whether its cross-section is linked, and whether the link looks like one common factor. Five
-results mark out what such a diagnostic can establish. Diversification capacity falls as the stability margin closes, under
-stated conditions. No scalar summary identifies the mechanism, and a one-factor model shares its covariance and its
-operator with a feedback model. The permutation test has exact size, but against independence of the stocks and not
-against absence of coupling. On 62 U.S. stocks from 2007 to 2024, the calibrated label disappears when the stocks are made
-independent and stays when every dynamic link is destroyed. It precedes four of eleven stress episodes, a count that a
-shifted calendar matches or beats 15\% of the time, and it misses 2007--09. Its advantage over realized volatility, an area
-under the curve of 0.623 against 0.587, is not significant. The diagnostic detects that stocks are correlated. It does not
-detect that they are dynamically coupled.
+Does one stock's move today feed into other stocks tomorrow? Such coupling could remove diversification just when it is
+needed, and neither volatility nor correlation shows it. I study a three-stage diagnostic that fits a one-step linear
+operator to a window of stock returns and asks whether the market is slowing down, whether its stocks are linked, and
+whether the link looks like one common factor. Five results bound what it can establish. Diversification capacity falls
+as the stability margin closes, under stated conditions. Volatility, correlation, the margin and the autocorrelation of
+the market do not identify the mechanism, and a one-factor model has the covariance and the operator of a feedback
+model. The permutation test has exact size for independent series whose law is unchanged by circular shifts; its null is
+independence, not absence of coupling. On panels of 62 and 66 U.S. stocks from 2007 to 2024, the calibrated label
+disappears when the stocks are made independent and stays when all serial dependence is destroyed. It precedes four of
+eleven stress episodes, a count that a shifted calendar matches or beats 15\% of the time, and it misses 2007--09. Its
+area under the curve, 0.623 against 0.587 for realized volatility, is not significantly higher. The diagnostic responds
+to correlation within the day. It cannot separate dynamic coupling from it.
 \end{abstract}
 \begin{keywords}
 systemic risk; early-warning signals; critical slowing down; vector autoregression; surrogate tests; effective rank;
@@ -47,6 +47,10 @@ diversification; negative results
 
 %=====================================================================
 \section{Introduction}\label{sec:intro}
+
+Can the daily returns of a group of stocks show that one stock's move today feeds into the others tomorrow? For the
+diagnostic studied here the answer is that they did not. It reacts to stocks moving together on the same day. It gives
+the same label when every link from one day to the next has been destroyed.
 
 Diversification is judged with contemporaneous numbers: volatility, average correlation, the variance share of the first
 principal component. They describe how the cross-section moved. They do not describe how it feeds back on itself. If a
@@ -68,10 +72,11 @@ it on eleven pre-specified episodes. The outcome is mostly negative, and the pap
 
 \paragraph{What is proved.}
 Theorem~\ref{thm:rankcollapse} gives an exact formula for how diversification capacity changes with the stability margin,
-and conditions under which it falls. Theorem~\ref{thm:nonid} shows that volatility, correlation, the margin and the
+and shows that along the path studied it falls at long horizons. Theorem~\ref{thm:nonid} shows that volatility, correlation, the margin and the
 autocorrelation of the market are all blind to the mechanism, and that a one-factor model has a feedback twin with the
 same covariance and the same operator. Theorem~\ref{thm:surrogate} gives the exact size of the permutation test and the null it
-belongs to. Theorem~\ref{thm:mechanism} bounds the mechanism statistic from below under one common factor.
+belongs to. Theorem~\ref{thm:mechanism} bounds the mechanism statistic from below under one common factor and shows that
+feedback can give it any value.
 Theorem~\ref{thm:boundary} bounds what equity prices can show about instability that lives elsewhere.
 
 \paragraph{What the data show.}
@@ -94,12 +99,32 @@ days, the difference (point), its DeLong 95\% interval (thick line) and the 95\%
 \label{fig:summary}
 \end{figure*}
 
+Table~\ref{tab:known} separates what was known from what is added here.
+
+\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Known before, and added here.}\label{tab:known}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.46\columnwidth}>{\raggedright\arraybackslash}p{0.50\columnwidth}@{}}\toprule
+Known & Here\\\midrule
+Slowing down warns of some transitions; for market crashes the evidence is mixed or negative
+\citep{scheffer2009,guttal2016,diks2019} & Slowing is the first stage, on eleven episodes\\\addlinespace[2pt]
+Mutual influence and a common cause are hard to tell apart \citep{manski1993} & An explicit feedback twin of a one-factor
+model, equal up to lag one and different after\\\addlinespace[2pt]
+Randomization tests have exact size under invariance \citep{lehmann2005}; time shifts need care for dependent series
+\citep{harris2020} & Which null the circular-shift test of this diagnostic has, and its size on persistent columns\\\bottomrule
+\end{tabular}
+\end{table}
+
 %=====================================================================
 \section{Related work}\label{sec:lit}
 
 Work on critical transitions uses rising autocorrelation, variance and recovery time as generic precursors
 \citep{scheffer2009,dakos2012}, and the idea has been carried to banking systems \citep{may2008}. It treats slowing as
-the signal. In a cross-section the question is what slows: single stocks, a common factor, or their interaction.
+the signal. For stock market indices, rising autocorrelation is absent before the crashes studied by
+\citet{guttal2016}, while variance rises, and the evidence of \citet{diks2019} is mixed across crises. In a cross-section
+the question is what slows: single stocks, a common factor, or their interaction. Separating the influence of members of
+a group on one another from a cause they share is an old difficulty \citep{manski1993}. Shifting or randomizing series
+to build a null is the method of surrogate data \citep{theiler1992}; a shift test that is conservative for two series,
+one of them stationary, does not wrap the series around \citep{harris2020}.
 
 Systemic-risk measures such as CoVaR \citep{adrian2016covar} and SRISK \citep{brownlees2017srisk}, and networks built from
 variance decompositions \citep{diebold2014network} or Granger causality \citep{billio2012econometric}, quantify how distress
@@ -124,12 +149,12 @@ D_h=\erank(\Sigma_h)=\frac{(\tr\Sigma_h)^2}{\tr(\Sigma_h^2)}\in[1,N].
 \end{equation}
 It equals $N$ when forward risk is spread evenly and approaches 1 when it sits in one direction. When $\Cov(X)$ is
 invertible, $B=\Cov(\Delta X,X)\Cov(X)^{-1}$ is unique, and so is its split into $D$ and $C$. What is at issue is the
-meaning of the split.
+meaning of the split. Here $\Cov(\Delta X,X)$ is taken across one step, and $\varepsilon_{t+1}$ is uncorrelated with $X_t$.
 
 \subsection{Capacity and the margin}\label{sec:rankcollapse}
 
 \begin{assumption}[Onset path]\label{ass:onset}
-$B(m)$ is symmetric with fixed eigenvectors $u_1,\dots,u_N$ and $C^2$ eigenvalues, $\mu_1(m)=-m$ and $|1+\mu_j(m)|\le 1-\gamma$ for
+$N\ge2$ and, for $m$ in an interval $[0,m_0]$, $B(m)$ is symmetric with fixed eigenvectors $u_1,\dots,u_N$ and $C^2$ eigenvalues, $\mu_1(m)=-m$ and $|1+\mu_j(m)|\le 1-\gamma$ for
 $j\ge2$ and some $\gamma>0$. The shock covariance $\Omega\succ0$ does not depend on $m$ and is diagonal in the same basis,
 with entries $\omega_j$.
 \end{assumption}
@@ -146,15 +171,21 @@ where $\sigma_1'(0)=-\omega_1h(h-1)$. Hence $c_h=\partial_mD_h|_{m=0}$ is positi
 \begin{equation}\label{eq:suffcond}
 \sum_{j\ge2}|Q-S\sigma_j|\,|\sigma_j'|<(S\sigma_1-Q)\,|\sigma_1'|
 \end{equation}
-at $m=0$, and then $D_h(m)=D_h(0)+c_hm+O(m^2)$: capacity falls as the margin closes. As $h\to\infty$, $D_h(0)\to1$.
+at $m=0$, and then $D_h(m)=D_h(0)+c_hm+O(m^2)$: capacity falls as the margin closes. As $h\to\infty$, $D_h(0)\to1$ and
+\begin{equation}\label{eq:longh}
+c_h\;\to\;\frac{2}{\omega_1}\sum_{j\ge2}\frac{\omega_j}{1-(1+\mu_j(0))^2}>0,
+\end{equation}
+so at every long enough horizon $c_h>0$ with no further condition.
 \end{theorem}
 
-The formula follows from $D_h=S^2/Q$ by the chain rule (Appendix~\ref{app:rankcollapse}). Its second term has no fixed sign, so capacity does not
-fall along every path. When only the leading mode moves, \eqref{eq:suffcond} holds and $S\sigma_1>Q$ is enough.
-The alignment of $\Omega$ keeps the formula simple. Numerically it is not needed: on a 62-asset
-operator the fitted slope $c_{20}$ is $65.4$ when shocks are aligned with the slow mode and $34.2$ when they are almost
-orthogonal to it, the smallest of 200 random orientations gives $37.4$, and near-equal eigenvalues or asymmetric operators that remain stable
-leave it positive, with minima of $52.4$, $32.4$ and $19.1$ (Fig.~\ref{fig:theory}). In the data the median angle is $64^\circ$.
+The formula follows from $D_h=S^2/Q$ by the chain rule (Appendix~\ref{app:rankcollapse}). Its second term has no fixed
+sign, so at short horizons capacity need not fall: with two assets, $h=2$, $\omega=(4,1)$ and $\mu_2=-0.5-5m$, it rises
+as the margin closes. When only the leading mode moves, \eqref{eq:suffcond} holds and $S\sigma_1>Q$ is enough. The
+alignment of $\Omega$ keeps the formula simple. Numerically it is not needed. On a 62-asset operator the slope of a line
+fitted to $D_{20}$ over $0\le m\le0.5$ is $65.4$ when shocks are aligned with the slow mode and $34.2$ when their main
+direction is at $89^\circ$ to it, and the smallest of 200 random shock bases gives $37.4$. With randomly oriented shocks,
+near-equal leading eigenvalues or asymmetric operators that remain stable leave the slope positive, with minima of $52.4$,
+$32.4$ and $19.1$ (Fig.~\ref{fig:theory}). In the data the median angle is $64^\circ$.
 
 \begin{figure*}[t]\centering
 \includegraphics[width=\textwidth]{figs/theory.pdf}
@@ -172,14 +203,15 @@ squared loadings, with the bound \eqref{eq:rhobound}. (f) Population $\rho$ for 
 
 \begin{theorem}[Non-identification]\label{thm:nonid}
 (a) For every $0<m<1$ and $0<\theta<1-m/2$ there are two stable systems, one with $C=0$ and one with $C\ne0$, that have the same covariance
-of $X$, the same margin $m$ and the same autocorrelation of the cross-sectional mean.
-(b) Let $X_t=bf_t+\xi_t$, where $f$ is an AR(1) process with coefficient $\phi\in(0,1)$ and variance $v$, and $\xi$ is white noise with
-covariance $\sigma^2I$. Its operator is
+of $X$, the same margin $m$ and the same autocovariances of the cross-sectional mean at every lag.
+(b) Let $X_t=bf_t+\xi_t$, where $b\ne0$, $f$ is an AR(1) process with coefficient $\phi\in(0,1)$ and variance $v$, and
+$\xi$ is white noise with covariance $\sigma^2I>0$, independent of $f$. Its operator is
 \begin{equation}\label{eq:factorop}
 B=c\,bb^\top-I,\qquad c=\frac{\phi v}{\sigma^2+v\norm b^2},
 \end{equation}
 and there is a stable first-order system \eqref{eq:var} with the same operator, the same covariance and the same first
-autocovariance.
+autocovariance. The two differ from lag two on: $\Cov(X_{t+k},X_t)$ is $\phi^kv\,bb^\top$ for the factor model and
+$(\phi\kappa)^{k-1}\phi v\,bb^\top$ for the first-order system, where $\kappa=v\norm b^2/(\sigma^2+v\norm b^2)<1$.
 \end{theorem}
 
 \begin{proof}
@@ -189,13 +221,14 @@ B_1=-mI,\qquad B_2=\begin{pmatrix}-m-\theta&\theta\\ \theta&-m-\theta\end{pmatri
 \end{equation*}
 $B_2$ has eigenvalue $-m$ on $(1,1)$ and $-m-2\theta$ on $(1,-1)$, so both margins are $m$. Shock covariances $I-A_iA_i^\top$ are
 positive definite and give $\Cov(X)=I$ in both cases. The vector $\mathbf 1$ is an eigenvector of both $A_i$ with eigenvalue $1-m$,
-which is therefore the autocorrelation of the mean. (b) is a direct calculation in Appendix~\ref{app:nonid}.
+so in both systems $\Cov(\mathbf 1^\top X_{t+k},\mathbf 1^\top X_t)=2(1-m)^k$. (b) is a direct calculation in Appendix~\ref{app:nonid}.
 \end{proof}
 
 Volatility, average correlation and the first component's share are functions of $\Cov(X)$, so part (a) covers them, the
-margin, and the statistic that the first stage of the diagnostic uses (Fig.~\ref{fig:nonid}). This is the reason for having more than one stage. Part (b) says that
-the stages cannot finish the job. A slowing common factor \emph{is} an operator with off-diagonal entries. Anything
-computed from the covariance and the one-step operator returns the same value for a factor and for its feedback twin.
+margin, and the statistic that the first stage of the diagnostic uses (Fig.~\ref{fig:nonid}). This is the reason for
+having more than one stage. Part (b) says that the stages cannot finish the job. To a one-step operator a slowing common
+factor looks like feedback: anything computed from the covariance and the one-step operator returns the same value for
+the factor and for its twin. Longer lags could separate them, less and less as $\kappa$ approaches 1 in a large panel.
 
 \begin{figure*}[t]\centering
 \includegraphics[width=\textwidth]{figs/nonid.pdf}
@@ -212,17 +245,24 @@ Let $\ell(X)$ be any statistic of a window of $W$ days, with a fixed rule for co
 each column by its own random number of days, wrapping around, and recomputes $\ell$. Own persistence survives and alignment across stocks does not.
 
 \begin{theorem}[Size]\label{thm:surrogate}
-Suppose the columns are independent of one another and the law of each is invariant under circular shifts. Draw
+Suppose the columns are independent of one another and the law of each, as a vector of $W$ days, is unchanged by
+circular shifts. Draw
 $B$ independent sets of shifts, uniform on $\{0,\dots,W-1\}$ for each column. Then
 $\hat p=\big(1+\#\{b:\ell^{(b)}\ge\ell\}\big)/(B+1)$ satisfies $\Prob(\hat p\le\alpha)\le\alpha$ for every $\alpha$.
 \end{theorem}
 
-This is the randomization argument of \citet{lehmann2005} (Appendix~\ref{app:surrogate}). It holds however close each stock
-is to a unit root, so persistent but unrelated stocks are not mistaken for a coupled market (Fig.~\ref{fig:surrogate}). A rule without calibration, such as $\ell>0$, has no such protection.
+This is the randomization argument of \citet{lehmann2005} (Appendix~\ref{app:surrogate}). A rule without calibration,
+such as $\ell>0$, has no such protection.
 
-The hypothesis is strong. It excludes all cross-asset structure, including contemporaneous correlation. A
-panel that is correlated each day but has no lagged effects violates it, and the test will reject. Rejection means ``these
-stocks are not independent''. It does not mean ``these stocks are dynamically coupled'', and Section~\ref{sec:null} shows how much that matters.
+The hypothesis is strong in two ways. First, it excludes all cross-asset structure, including contemporaneous
+correlation. A panel that is correlated each day but has no lagged effects violates it, and the test may reject
+(Fig.~\ref{fig:surrogate}). A rejection does not mean ``these stocks are dynamically coupled'', and
+Section~\ref{sec:null} shows how much that matters. Second, it holds for days that are independent or exchangeable,
+and not for a stationary autoregression, because wrapping around places the last day next to the first. The test can
+then reject far too often: on independent random walks a shift test of the sample correlation rejects in $22\%$ of
+cases at a nominal $5\%$, and the released statistic with 62 stocks in $98\%$ (Table~\ref{tab:wrap}). Daily returns have
+little autocorrelation (the mean over stocks is $-0.06$), where the simulated sizes are close to nominal. Volatility
+clustering also breaks exact invariance and is not covered by these simulations.
 
 \begin{figure*}[t]\centering
 \includegraphics[width=\textwidth]{figs/surrogate.pdf}
@@ -244,23 +284,27 @@ weight in the leading off-diagonal mode. Let $v$ be the leading eigenvector of $
 the correlation over stocks.
 
 \begin{theorem}[Mechanism statistic]\label{thm:mechanism}
-(a) For the factor model of Theorem~\ref{thm:nonid}(b), let $\beta=\max_ib_i^2/\norm b^2$ be the largest share of one stock in the squared
-loadings, and let $b_i^2$ not be constant. If $\beta<1/5$,
+(a) For the factor model of Theorem~\ref{thm:nonid}(b), in the original units, let $\beta=\max_ib_i^2/\norm b^2$ be the
+largest share of one stock in the squared loadings, and let $b_i^2$ not be constant. If $\beta<1/2$,
 \begin{equation}\label{eq:rhobound}
-\rho\;\ge\;1-\frac{4\beta}{1-\beta}.
+\rho\;\ge\;\frac{2\sqrt a}{1+a},\qquad a=(1-2\beta)(1-\beta)^2 .
 \end{equation}
-(b) If $B=\diag(d)+\theta\big(uu^\top-\diag(u\circ u)\big)$ with $\theta>0$, then $\rho=\Corr(d,v\circ v)$ with $v$ the leading eigenvector
-of $uu^\top-\diag(u\circ u)$. If $|\Corr(d,v\circ v)|\le\varsigma$, then $|\rho|\le\varsigma$.
+(b) Let $B=\diag(d)+\theta\big(uu^\top-\diag(u\circ u)\big)$, and let $v$ be the leading eigenvector of
+$uu^\top-\diag(u\circ u)$. Then $\rho=\Corr(d,v\circ v)$ for $\theta>0$. If $N\ge3$ and $v\circ v$ is not constant, then
+for every small enough $\theta>0$ and every $r\in[-1,1]$ some $d$ gives a stable system with $\rho=r$.
 \end{theorem}
 
 The bound in (a) needs no limit: it holds for every factor persistence and noise level, and it tends to 1 as the panel
-grows if no stock dominates. In simulated panels of 60 stocks the exact value never falls below 0.99.
+grows if no stock dominates. It is proved for equal noise variances and returns in their original units. The diagnostic
+standardizes the returns, which the theorem does not cover; in simulated panels of 60 stocks the exact population value
+never falls below 0.99 in either form.
 
-Part (b) makes the separation conditional on the diagonal being unrelated to the mode, and Theorem~\ref{thm:nonid}(b) shows that the
-condition can fail completely. There is a second limit. With \emph{several} slowing factors the diagonal adds up all of them while $v$
-follows one direction, and $\rho$ falls without any feedback. For independent factors of equal strength the median is 0.69 with two,
-0.39 with four and $-0.02$ with eight (Fig.~\ref{fig:theory}f). A high $\rho$ is evidence for one dominant factor. A low $\rho$ is not
-evidence for coupling.
+Part (b) says that $\rho$ by itself does not speak about coupling. It measures how own persistence is arranged against the
+leading mode, and a coupled system can give any value, including the value of one common factor. There is a second limit.
+With \emph{several} slowing factors the diagonal adds up all of them while $v$ follows one direction, and $\rho$ falls
+without any feedback. For slowing factors of equal strength in random market-neutral directions the median is 0.69 with
+two, 0.39 with four and $-0.02$ with eight (Fig.~\ref{fig:theory}f). A high $\rho$ is what one dominant factor gives, and
+feedback can give it too. A low $\rho$ is not evidence for coupling.
 
 \subsection{Instability outside the panel}\label{sec:boundary}
 
@@ -277,7 +321,7 @@ $M-M_0=\sigma_1(Pu_1)(Pu_1)^\top$ has rank one, so $\norm{M-M_0}_*=\sigma_1\norm
 
 The bound is elementary. Its use is to say what drives a miss: the share $\eta$ of equity variance that the unstable mode
 accounts for. If a crisis builds in funding or credit markets, $\eta$ can stay small while the full system approaches instability, and
-no test in this class gains power from equity data. The result gives one possible reason for a miss. It does not show that a given miss had that cause.
+no test in this class gains more than $K\eta$ from equity data. The result gives one possible reason for a miss. It does not show that a given miss had that cause.
 
 %=====================================================================
 \section{The diagnostic}\label{sec:construction}
@@ -339,12 +383,13 @@ Process & AUC & Mean $\rho$\\\midrule
 windows labelled systemic. $\rho$ is averaged over windows in which slowing is detected.
 \end{table}
 
-Calibration does what Theorem~\ref{thm:surrogate} promises. The uncalibrated rule $\ell>0$ labels \SYNidioSIGN{} of
+Calibration removes almost all false alarms here. These processes reach near unit roots and do not satisfy
+Theorem~\ref{thm:surrogate}, so the rates are measured, not implied. The uncalibrated rule $\ell>0$ labels \SYNidioSIGN{} of
 all windows when independent stocks slow on their own, and \SYNphaseSIGN{} when a coupled panel has its phases randomized. The calibrated rule
 labels \SYNidioSURR{} and \SYNphaseSURR{}. Its separation of coupled from independent panels rises from an AUC of \SYNaucSIGN{} to \SYNaucSURR{}.
 
 The mechanism statistic is highest for one common factor and low for the coupled processes. Fig.~\ref{fig:theory}(f) gives the reason. These
-processes have six or eight modes, and $\rho$ is low for any panel with that many. The simulation confirms that $\rho$ separates
+processes have six or eight modes, and $\rho$ is low for panels of this kind with that many. The simulation confirms that $\rho$ separates
 one factor from several. It cannot confirm that $\rho$ recognizes feedback.
 
 %=====================================================================
@@ -399,8 +444,8 @@ informative control resamples shocks from a fitted model in which every stock fo
 matches the data's mean absolute correlation ($0.418$ against $0.428$), its covariances (mean relative error $0.049$) and the profile of
 persistence across stocks (correlation $0.91$), and contains no lagged effect of one stock on another. Stage 2 rejects in every window and the label rate is $0.238$.
 
-So the test behaves exactly as Theorem~\ref{thm:surrogate} says, and only so. Its rejection rate is $0.021$ on independent stocks, below the nominal
-5\%, and close to one on anything correlated. On observed returns it passes in 97\% of windows and is almost never the binding condition.
+So the test does its job against independence and no more. Its rejection rate is $0.021$ on simulated independent
+stocks, below the nominal 5\%, and close to one on the correlated panels above. On observed returns it passes in 97\% of windows and is almost never the binding condition.
 
 The last column shows what stage 2 is for. Without it, the randomized panel would be labelled more often than the data,
 $0.230$ against $0.196$, and the gap between data and placebo would go from $+0.186$ to $-0.034$. On the first panel the label rate moves only from $0.189$ to $0.197$. Stage 2 is needed to reject independence and contributes nothing else. All eleven event
@@ -421,12 +466,14 @@ of the off-diagonal block without an eigenvector, with and without the direction
 \end{figure}
 
 Fig.~\ref{fig:pivotality} shows the problem. Surrogates without any coupling produce \emph{larger} values of $\ell$ than a coupled panel. The $p$-value
-is at least $0.875$ in every configuration, while against shifted columns it is at most $0.025$. Longer windows do not help.
+is at least $0.875$ in every configuration, while against shifted columns it is at most $0.025$. Longer windows do not help. Panels with fewer than 60 columns over-reject in the released order
+(Appendix~\ref{app:order}), so their shift $p$-values are not evidence of coupling.
 
-The cause is the eigenvector $w$ in \eqref{eq:ell}. It is chosen to maximize a quadratic form in the estimated operator. When the true operator is
+The likely cause is the eigenvector $w$ in \eqref{eq:ell}. It is chosen to maximize a quadratic form in the estimated operator. When the true operator is
 diagonal, $w$ is free to point where estimation noise is largest, and $\ell$ becomes an extreme value of noise. In a coupled panel $w$ is held by the real
 structure, most of which the projection on $q$ then removes. Replacing $\ell$ by the total size of the off-diagonal block, with no eigenvector, lowers
-the $p$-value from $0.975$ or more to between $0.300$ and $0.475$ at $W/N\ge8$, whether or not $q$ is projected out (Appendix~\ref{app:decomp}). That removes the bias but does not yet give a powerful test, and at $W/N\approx2$ it changes
+the $p$-value from $0.975$ or more to between $0.300$ and $0.475$ at $W/N\ge8$, whether or not $q$ is projected out
+(Appendix~\ref{app:decomp}; one simulated window for each size, so this locates the problem and does not prove it). That removes the bias but does not yet give a powerful test, and at $W/N\approx2$ it changes
 nothing. A usable test for dynamic coupling needs a statistic whose null distribution does not depend on how the surrogate was built, and longer windows than daily stock data over a stable regime can offer.
 
 \subsection{Timing}\label{sec:timing}
@@ -497,8 +544,9 @@ collect more data, and no more than that.
 
 \subsection{Three episodes}\label{sec:episodes}
 
-\paragraph{February 2018.} This is the clearest case (Fig.~\ref{fig:episodes}b). The statistic rose above its detection level about eight weeks before volatility spiked and stayed there. Strategies that sell volatility or target a
-fixed level of it had grown for years and had to trade in the direction of the market that day. That is the kind of flow that produces coupling, although nothing in the panel identifies it.
+\paragraph{February 2018.} This is the clearest case (Fig.~\ref{fig:episodes}b). The statistic rose above its detection level about eight weeks before volatility spiked and stayed there. The episode is often attributed to forced trading by strategies that sell volatility or target a
+fixed level of it. That is the kind of flow that would produce coupling (Appendix~\ref{app:micro}), although nothing in
+the panel identifies it.
 
 \paragraph{March 2020.} This is a sudden shock with almost no warning. One window passes both stages before the sell-off of 24 February, with $\zac=1.19$, and the label asks for three of
 five. The statistic spiked in the crash and turned sharply negative in the rebound. One detail belongs in the record: with the market low of 23 March as the event date, two of the five earlier windows pass and $\zac$ averages $+1.00$, so the
@@ -517,8 +565,8 @@ calculation behind Fig.~\ref{fig:theory}(f) removes that reading: a low value is
 
 As a check on usefulness, I hold the equal-weighted portfolio except when the latest completed window is labelled systemic, and cash then. The annualized Sharpe ratio is $0.371$ against $0.453$ for holding
 throughout, before costs, with a similar largest drawdown ($-0.562$ and $-0.586$). The rule is invested 82\% of the time and switches 32 times. It avoids losses around February 2018 ($+7.0$ percentage points) and the 2011
-downgrade ($+8.3$), does slightly worse around the other two leads ($-0.4$ and $-0.6$), and stays invested through 2008 and March 2020. A signal that helps twice and costs a little every
-year is not a trading rule.
+downgrade ($+8.3$), does slightly worse around the other two leads ($-0.4$ and $-0.6$), and stays invested through the autumn of 2008 and March 2020. A signal that helps in two episodes, hurts slightly in
+two and lowers the Sharpe ratio overall is not a trading rule.
 
 %=====================================================================
 \section{Limitations}\label{sec:limits}
@@ -527,7 +575,9 @@ The panel contains only survivors, from one country and one period, and has no c
 Windows overlap, no correction is made for testing many of them, and eleven episodes give little power for any claim about timing.
 
 The operator is estimated with about two days per stock. At that ratio its size is badly inflated by noise, by a median of $+162\%$ for $\ell$ relative to $W/N=4$, although the size of the permutation test is not affected
-(Appendix~\ref{app:wn}). The released order of operations, which removes the market before shifting, keeps the test's size at the dimensions used here and fails for small panels (Appendix~\ref{app:order}).
+(Appendix~\ref{app:wn}). The released order of operations, which removes the market before shifting, keeps the test's
+size with 60 stocks and little persistence, and fails for small panels and for very persistent series
+(Appendix~\ref{app:order}).
 
 The model is linear and mostly symmetric. Non-normal operators can amplify shocks for a while even when all eigenvalues are stable, and neither the margin nor capacity accounts for this fully.
 
@@ -536,8 +586,9 @@ The model is linear and mostly symmetric. Non-normal operators can amplify shock
 
 The operator view of a stock panel is appealing because it writes own persistence and coupling in different places. This paper finds that the two are hard to tell apart in practice, and
 says where the difficulty lies. A common factor and feedback can have the same operator. The permutation test that controls false alarms does so against independence, which daily stock returns violate on almost every
-window. The natural correction fails because the statistic selects its own direction. What is left is a well-calibrated detector of correlation combined with the autocorrelation of the market, and on eleven episodes it does not predict stress better
-than chance.
+window. The natural correction fails, apparently because the statistic selects its own direction. What is left detects
+dependence within the day and combines it with the autocorrelation of the market. On eleven episodes its lead signals are
+not distinguishable from chance, and it is not significantly better than realized volatility.
 
 Two things would change the picture. One is a statistic for lagged coupling with the same null distribution under every way of generating correlated, uncoupled panels. The other is a system that includes credit, funding and
 volatility markets, where 2007--09 could be tested and not only discussed. The code, the saved results and the controls that produced the negative findings are released so that either can be tried against the same bar.
@@ -563,7 +614,11 @@ $\partial_mD_h=(2S/Q^2)\sum_i(Q-S\sigma_i)\sigma_i'$. For $i=1$, $\sigma_1=\omeg
 $\sigma_1'(0)=-\omega_1\sum_{k<h}2k=-\omega_1h(h-1)$. Writing $\sigma_1'=-|\sigma_1'|$ gives \eqref{eq:rankcollapse}. The sum over
 $j\ge2$ is at most $\sum_{j\ge2}|Q-S\sigma_j||\sigma_j'|$ in absolute value, so \eqref{eq:suffcond} makes the bracket positive. The $\sigma_j$ are
 $C^2$ in $m$, which gives the expansion. At $m=0$, $\sigma_1=\omega_1h$ grows without bound while
-$\sigma_j\le\omega_j/(1-(1-\gamma)^2)$ for $j\ge2$, so $\sigma_1/S\to1$ and $D_h(0)\to1$. \qed
+$\sigma_j\le\omega_j/(1-(1-\gamma)^2)$ for $j\ge2$, so $\sigma_1/S\to1$ and $D_h(0)\to1$. For \eqref{eq:longh}, put
+$R=S-\sigma_1$, which tends to $\sum_{j\ge2}\omega_j/(1-(1+\mu_j)^2)$. The $\sigma_j'$ with $j\ge2$ stay bounded in $h$, while
+$Q=\omega_1^2h^2+O(1)$, so the sum in \eqref{eq:rankcollapse} is $O(h^2)$. The first term is
+$(R\sigma_1-\sum_{j\ge2}\sigma_j^2)\,\omega_1h(h-1)=R\,\omega_1^2h^3(1+o(1))$, and $2S/Q^2=2\,\omega_1^{-3}h^{-3}(1+o(1))$.
+The product tends to $2R/\omega_1$. \qed
 
 \subsection{Theorem~\ref{thm:nonid}(b)}\label{app:nonid}
 Since $\Cov(\xi_{t+1},\xi_t)=0$, the covariance is $\Sigma=vbb^\top+\sigma^2I$ and the first autocovariance is $\phi vbb^\top$. By the Sherman--Morrison
@@ -584,11 +639,15 @@ $v_i^2=(b^\top v)^2\,b_i^2/(\mu+b_i^2)^2$. With $t_i=b_i^2/\mu$ this is a positi
 $\rho=\Corr\big(t_i,g(t_i)\big)$.
 
 The Rayleigh quotient of $H$ at $b/\norm b$ is $\norm b^2-\sum_ib_i^4/\norm b^2\ge(1-\beta)\norm b^2$, so
-$t_i\le\delta:=\beta/(1-\beta)<1/4$. On $[0,\delta]$ we have $g'(t)=(1-t)/(1+t)^3\le1$ and, since $(1+t)^{-3}\ge1-3t$,
-$g'(t)\ge(1-t)(1-3t)\ge1-4\delta>0$. Averaging $(t_i-t_j)(g(t_i)-g(t_j))$ over pairs gives $\Cov(t,g)\ge(1-4\delta)\Var(t)$ and
-$\Var(g)\le\Var(t)$, so $\rho\ge1-4\delta$.
+$t_i\le\delta:=\beta/(1-\beta)<1$. On $[0,\delta]$ the derivative $g'(t)=(1-t)/(1+t)^3$ decreases, so it lies between
+$a=g'(\delta)=(1-2\beta)(1-\beta)^2>0$ and 1. For two stocks write $\Delta t=t_i-t_j$ and $\Delta g=g(t_i)-g(t_j)$. Then
+$(\Delta g-a\,\Delta t)(\Delta g-\Delta t)\le0$. Averaging over pairs gives $\Var g+a\Var t\le(1+a)\Cov(t,g)$, and the left
+side is at least $2\sqrt{a\Var t\,\Var g}$. This is \eqref{eq:rhobound}.
 
-(b) The second term of $B$ has zero diagonal, so $\diag B=d$, and $\sym C$ is a positive multiple of $uu^\top-\diag(u\circ u)$. \qed
+(b) The second term of $B$ has zero diagonal, so $\diag B=d$, and $\sym C$ is a positive multiple of
+$uu^\top-\diag(u\circ u)$. Let $z$ be $v\circ v$ with its mean removed, scaled to unit length, and $z_\perp$ a unit vector
+with mean zero orthogonal to $z$. Put $d=-\tfrac12\mathbf 1+\epsilon\,(r z+\sqrt{1-r^2}\,z_\perp)$. Then
+$\Corr(d,v\circ v)=r$, and $I+B$ has all eigenvalues inside the unit circle when $\epsilon$ and $\theta$ are small. \qed
 
 \section{A source of coupling}\label{app:micro}
 Suppose a group of constrained traders holds a book along a unit direction $u$ and adjusts it with the market: demand is
@@ -609,7 +668,7 @@ With countercyclical trading $g<0$ and the margin widens. The sign is an assumpt
 \section{The order of operations}\label{app:order}
 Theorem~\ref{thm:surrogate} applies one fixed function to independent columns. The released code departs from this in three ways: it removes the market \emph{before} shifting, which ties the columns together by one linear constraint
 that the shifts then break; it keeps $q$ at its value in the observed window; and it draws shifts from $1,\dots,W-1$, leaving out zero. Table~\ref{tab:order} measures the consequences on independent AR(1)
-columns, where every rejection is a false alarm.
+columns, where every rejection is a false alarm. Table~\ref{tab:wrap} takes the persistence further, up to a random walk.
 
 \begin{table}[t]\centering\small\setlength{\tabcolsep}{3pt}
 \caption{False-alarm rate on independent columns with persistence $\phi$. Nominal rate 0.05, $W=120$.}\label{tab:order}
@@ -625,11 +684,29 @@ $60$ & $2.0$ & $0.015$ & $0.025$ & $0.025$ & $0.030$ & $0.020$ & $0.030$\\\botto
 \par\smallskip\raggedright\footnotesize 200 replications with 40 surrogates each; the simulation standard error at the nominal rate is 0.015.
 \end{table}
 
-With 60 columns the released order keeps its size, and every panel in this paper has at least 60. With 24 columns and little persistence it always rejects. Shifting raw columns and repeating all later steps for every surrogate restores the theorem. Anyone who applies the test to a smaller panel should use that order.
+With 60 columns and persistence up to 0.8 the released order keeps its size, and the panels on which the results on
+U.S. stocks and Table~\ref{tab:sim} rest have at least 60. With 24 columns and little persistence it always rejects.
+Shifting raw columns and repeating all later steps for every surrogate satisfies the theorem up to the wrap-around.
+Anyone who applies the test to a smaller panel should use that order.
+
+No order of operations removes the wrap-around. It is harmless at persistence near zero and becomes serious near a unit
+root (Table~\ref{tab:wrap}), so persistent but unrelated series can be mistaken for a linked cross-section.
+
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{4pt}
+\caption{False-alarm rate on independent columns up to a random walk ($\phi=1$). Nominal rate 0.05, $W=120$.}\label{tab:wrap}
+\begin{tabular}{@{}lcccccc@{}}\toprule
+$\phi$ & $0$ & $0.5$ & $0.9$ & $0.95$ & $0.99$ & $1$\\\midrule
+Correlation, 2 columns & $0.041$ & $0.046$ & $0.051$ & $0.074$ & $0.166$ & $0.220$\\
+Released order, 62 & $0.040$ & $0.035$ & $0.130$ & $0.475$ & $0.945$ & $0.975$\\
+Shifted first, 62 & $0.045$ & $0.055$ & $0.050$ & $0.080$ & $0.115$ & $0.070$\\\bottomrule
+\end{tabular}
+\par\smallskip\raggedright\footnotesize Correlation: statistic $|$sample correlation$|$, 2000 replications with 99
+surrogates. Localization statistic: 200 replications with 40 surrogates.
+\end{table}
 
 \section{Which part of the statistic fails}\label{app:decomp}
-The statistic $\ell$ removes the direction $q$ and evaluates the rest along $w$. Table~\ref{tab:decomp} drops these steps one at a time. Dropping the projection moves the $p$-value by at most $0.075$. Dropping the
-eigenvector moves it by at least $0.5$ once $W/N\ge8$.
+The statistic $\ell$ removes the direction $q$ and evaluates the rest along $w$. Table~\ref{tab:decomp} drops these steps one at a time. Dropping the eigenvector moves the $p$-value by at least $0.5$ once
+$W/N\ge8$. Without the eigenvector, keeping or removing $q$ moves it by at most $0.075$.
 
 \begin{table}[t]\centering\small
 \caption{$p$-value against correlated AR(1) surrogates on simulated coupled panels.}\label{tab:decomp}
