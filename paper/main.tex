@@ -83,10 +83,14 @@ significant. The step that fails can be located exactly, in the choice of one ei
 
 \begin{figure*}[t]\centering
 \includegraphics[width=\textwidth]{figs/summary.pdf}
-\caption{The three main results. (a) Share of windows labelled systemic for observed returns and for four panels built from
-them. Only making the stocks independent removes the label, and only when stage 2 is used. (b) Number of episodes
-with a lead signal when the event calendar is moved by every possible offset. (c) Area under the curve (AUC) of the diagnostic
-minus that of four simple measures, with DeLong intervals and wider intervals from resampling blocks of 60 trading days.}
+\caption{The three main results. (a) Five panels and the share of their windows labelled systemic. The small matrices sketch
+which entries each panel keeps in the covariance within a day and in the effect on the next day (diagonal: a stock on itself; off the
+diagonal: one stock and another); a question mark means that the construction does not remove the entry. Bars are the three-stage label,
+circles the slowing stage alone, which coincides with the label wherever stage 2 always passes; the middle column is the share of windows passing stage 2 (second
+panel, $N=66$). Only making the stocks independent removes the label, and only when stage 2 is used. (b) Number of episodes with a lead
+signal when the event calendar is moved by every possible offset, with the four or more of the actual calendar in colour ($N=62$). (c) Area
+under the curve (AUC) of the diagnostic minus that of four simple measures ($N=66$): histograms of 1000 resamples of blocks of 60 trading
+days, the difference (point), its DeLong 95\% interval (thick line) and the 95\% interval from the blocks (thin line).}
 \label{fig:summary}
 \end{figure*}
 
@@ -154,10 +158,13 @@ leave it positive, with minima of $52.4$, $32.4$ and $19.1$ (Fig.~\ref{fig:theor
 
 \begin{figure*}[t]\centering
 \includegraphics[width=\textwidth]{figs/theory.pdf}
-\caption{Theory in numbers. (a) Capacity against the stability margin for a 62-asset operator at three horizons.
-(b) Slope of capacity in the margin when the main shock direction is rotated away from the slow mode. (c) Exact population value of the
-mechanism statistic $\rho$ for a panel of independent slowing factors with no feedback, median and 10--90\% range over random
-loadings. One factor gives $\rho\approx1$; eight give a value near zero.}
+\caption{Theory in numbers. (a) Forward covariance ellipses of two assets at $h=20$, with $B$ symmetric, eigenvalues $-m$ and $-0.5$
+and uncorrelated unit shocks, each scaled to the same total variance: capacity $D=D_h$ falls as the ellipse narrows. (b) Capacity against the
+stability margin for a 62-asset operator at three horizons, and (c) the same quantity over margin and horizon. (d) Slope of capacity in the
+margin when the main shock direction is rotated away from the slow mode; the shaded range runs from the median to the 90th percentile of the
+angle in the data. (e) Population $\rho$ of 400 simulated one-factor panels of 60 stocks against the largest share $\beta$ of one stock in the
+squared loadings, with the bound \eqref{eq:rhobound}. (f) Population $\rho$ for independent slowing factors with no feedback, median and
+10--90\% range over random loadings. One factor gives $\rho\approx1$; eight give a value near zero.}
 \label{fig:theory}
 \end{figure*}
 
@@ -186,9 +193,18 @@ which is therefore the autocorrelation of the mean. (b) is a direct calculation 
 \end{proof}
 
 Volatility, average correlation and the first component's share are functions of $\Cov(X)$, so part (a) covers them, the
-margin, and the statistic that the first stage of the diagnostic uses. This is the reason for having more than one stage. Part (b) says that
+margin, and the statistic that the first stage of the diagnostic uses (Fig.~\ref{fig:nonid}). This is the reason for having more than one stage. Part (b) says that
 the stages cannot finish the job. A slowing common factor \emph{is} an operator with off-diagonal entries. Anything
 computed from the covariance and the one-step operator returns the same value for a factor and for its feedback twin.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{figs/nonid.pdf}
+\caption{What summaries cannot see (Theorem~\ref{thm:nonid}). (a) The two systems used to prove part (a), drawn for $m=0.1$ and $\theta=0.4$. (b)
+Expected response of each stock, and of their mean, to a unit shock to stock 1: the stocks respond differently, the mean identically.
+(c) Part (b) of the theorem, illustrated with six stocks, $\phi=0.9$, $v=\sigma^2=1$ and loadings falling evenly from 1.2 to 0.4: a common factor and
+feedback among stocks with the same operator.}
+\label{fig:nonid}
+\end{figure*}
 
 \subsection{The permutation test and its null}\label{sec:surrogate}
 
@@ -202,11 +218,21 @@ $\hat p=\big(1+\#\{b:\ell^{(b)}\ge\ell\}\big)/(B+1)$ satisfies $\Prob(\hat p\le\
 \end{theorem}
 
 This is the randomization argument of \citet{lehmann2005} (Appendix~\ref{app:surrogate}). It holds however close each stock
-is to a unit root, so persistent but unrelated stocks are not mistaken for a coupled market. A rule without calibration, such as $\ell>0$, has no such protection.
+is to a unit root, so persistent but unrelated stocks are not mistaken for a coupled market (Fig.~\ref{fig:surrogate}). A rule without calibration, such as $\ell>0$, has no such protection.
 
 The hypothesis is strong. It excludes all cross-asset structure, including contemporaneous correlation. A
 panel that is correlated each day but has no lagged effects violates it, and the test will reject. Rejection means ``these
 stocks are not independent''. It does not mean ``these stocks are dynamically coupled'', and Section~\ref{sec:null} shows how much that matters.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{figs/surrogate.pdf}
+\caption{The permutation test. (a) A simulated window of 16 stocks that move together within the day and have no lagged effects. (b) One
+surrogate: each column is shifted by its own offset, so the days no longer line up. (c) Cumulative distribution, over the 882 windows, of the
+$p$-value $\hat p$ of Theorem~\ref{thm:surrogate} with 60 surrogates; a window passes stage 2 up to the dotted line, $\hat p=3/61$. With the stocks made independent by
+phase randomization the curve stays at or below the diagonal of an exact test. Observed and block-shuffled returns, which are correlated,
+reject almost always.}
+\label{fig:surrogate}
+\end{figure*}
 
 \subsection{One factor or several}\label{sec:mechanism}
 
@@ -233,7 +259,7 @@ grows if no stock dominates. In simulated panels of 60 stocks the exact value ne
 Part (b) makes the separation conditional on the diagonal being unrelated to the mode, and Theorem~\ref{thm:nonid}(b) shows that the
 condition can fail completely. There is a second limit. With \emph{several} slowing factors the diagonal adds up all of them while $v$
 follows one direction, and $\rho$ falls without any feedback. For independent factors of equal strength the median is 0.69 with two,
-0.39 with four and $-0.02$ with eight (Fig.~\ref{fig:theory}c). A high $\rho$ is evidence for one dominant factor. A low $\rho$ is not
+0.39 with four and $-0.02$ with eight (Fig.~\ref{fig:theory}f). A high $\rho$ is evidence for one dominant factor. A low $\rho$ is not
 evidence for coupling.
 
 \subsection{Instability outside the panel}\label{sec:boundary}
@@ -317,7 +343,7 @@ Calibration does what Theorem~\ref{thm:surrogate} promises. The uncalibrated rul
 all windows when independent stocks slow on their own, and \SYNphaseSIGN{} when a coupled panel has its phases randomized. The calibrated rule
 labels \SYNidioSURR{} and \SYNphaseSURR{}. Its separation of coupled from independent panels rises from an AUC of \SYNaucSIGN{} to \SYNaucSURR{}.
 
-The mechanism statistic is highest for one common factor and low for the coupled processes. Fig.~\ref{fig:theory}(c) gives the reason. These
+The mechanism statistic is highest for one common factor and low for the coupled processes. Fig.~\ref{fig:theory}(f) gives the reason. These
 processes have six or eight modes, and $\rho$ is low for any panel with that many. The simulation confirms that $\rho$ separates
 one factor from several. It cannot confirm that $\rho$ recognizes feedback.
 
@@ -338,9 +364,10 @@ $\zac$ exceeds 0.7. It is \emph{coincident} if the mean of $\zac$ between $e-3$ 
 
 \begin{figure*}[t]\centering
 \includegraphics[width=\textwidth]{figs/timeline.pdf}
-\caption{The diagnostic on 62 U.S.\ stocks, 2007--2024. Top: the slowing statistic with its detection level (dashed) and the eleven
-episodes. Orange lines and bold names mark episodes with a lead signal, grey solid lines coincident ones and dotted lines no signal. Bottom: windows
-that pass stages 1 and 2, and windows labelled systemic.}
+\caption{The diagnostic on 62 U.S.\ stocks, 2007--2024. Top: the slowing statistic, shaded above its detection level (dashed), and the
+eleven episodes. Orange lines and names mark episodes with a lead signal, grey solid lines coincident ones and dotted lines no signal. Below:
+windows that pass stages 1 and 2, windows labelled systemic, and every trading day on which the lead rule would fire if an episode started
+then, with triangles at the eleven episodes (filled for a lead).}
 \label{fig:timeline}
 \end{figure*}
 
@@ -386,8 +413,10 @@ rejection rate is zero on observed returns, on the null, and on panels simulated
 
 \begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{figs/pivotality.pdf}
-\caption{The statistic $\ell$ on a simulated panel with coupling, against the means of two sets of 40 surrogates. The comparison with shifted columns
-rejects. The comparison with correlated AR(1) shocks cannot, at any window length $W$ or panel size $N$.}
+\caption{(a) The statistic $\ell$ on a simulated panel with coupling (bar) and on each of 40 surrogates made by shifting columns
+(grey) and 40 with correlated AR(1) shocks (orange), for six window lengths $W$ and panel sizes $N$. The comparison with shifted columns
+rejects. The comparison with AR(1) shocks cannot. (b) The share of AR(1) surrogates that reach the observed value, for $\ell$ and for the size
+of the off-diagonal block without an eigenvector, with and without the direction $q$ removed (Table~\ref{tab:decomp}); the dashed line is 0.05.}
 \label{fig:pivotality}
 \end{figure}
 
@@ -404,7 +433,9 @@ nothing. A usable test for dynamic coupling needs a statistic whose null distrib
 
 \begin{figure*}[t]\centering
 \includegraphics[width=\textwidth]{figs/episodes.pdf}
-\caption{The slowing statistic around three episodes. Shading marks windows labelled systemic and the dashed line is the detection level.}
+\caption{The slowing statistic around three episodes, with the windows that pass stages 1 and 2 (``pass'') and that are labelled
+systemic (``label'') below. Shaded bands are days $e-30$ to $e-5$ before an episode on day $e$. The thick segment is the mean of $\zac$ there,
+the dotted one the 0.7 that a lead needs, and the dashed line the detection level.}
 \label{fig:episodes}
 \end{figure*}
 
@@ -445,15 +476,19 @@ a standard error of $0.066$ \citep{delong1988}. Overlapping windows make even th
 
 \begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{figs/horizons.pdf}
-\caption{Separation from calm windows at a fixed horizon before the episode. Each point rests on eleven episodes, so its standard error is about 0.09 and the
-differences between horizons should not be read closely.}
+\caption{Separation of pre-event from calm windows ($N=66$). (a) Receiver operating curves for the 56 windows in the 25 days
+before an episode against the matched calm windows, with the area under each curve. The straight upper part of the diagnostic's curve is
+the many windows with score zero. (b) The same area at a fixed horizon before the episode. Each point rests on eleven episodes, so its
+standard error is about 0.09 (grey: one and two of these either side of chance) and the differences between horizons should not be read closely.}
 \label{fig:horizons}
 \end{figure}
 
 \begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{figs/mechanism.pdf}
-\caption{Mechanism statistic by episode: median and 80\% interval of 900 block resamples from three windows. A confident label
-needs a probability above 0.8 or below 0.2 in the last column.}
+\caption{Mechanism statistic by episode: histograms of 900 block resamples from three windows, with median and 80\% interval. A
+confident label needs a probability above 0.8 or below 0.2 in the last column ($P_{>.5}$, the share of resamples above 0.5). Marks on top are
+the population medians of $\rho$ for one, two, four and eight independent factors with no feedback (Fig.~\ref{fig:theory}f), from simulated
+panels of 60 stocks and given only for comparison.}
 \label{fig:mechanism}
 \end{figure}
 
@@ -476,7 +511,7 @@ failed. And the instability may have sat in credit and funding, where Theorem~\r
 \subsection{Mechanism}\label{sec:mechresults}
 
 Every episode is \emph{uncertain} (Fig.~\ref{fig:mechanism}). February 2018 has the lowest value, with a median of $0.38$ and 79\% of draws below one half, just short of the 80\% required. Earlier versions of this paper read that as a lean toward coupling. The
-calculation behind Fig.~\ref{fig:theory}(c) removes that reading: a low value is what one expects whenever more than one factor is active.
+calculation behind Fig.~\ref{fig:theory}(f) removes that reading: a low value is what one expects whenever more than one factor is active.
 
 \subsection{Economic value}\label{sec:portfolio}
 

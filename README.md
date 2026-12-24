@@ -4,7 +4,7 @@ I built a three-stage diagnostic for dynamic coupling between stocks, worked out
 cannot identify, and tested it on 62 U.S. large caps from 2007 to 2024. It does not predict crises. It gave a
 lead signal before 4 of 11 episodes, and arbitrary dates get the same signal about one time in five.
 
-![Three panels. a: the share of windows labelled systemic is 18.6% for observed returns, 0% when stocks are made independent, and 21 to 24% for three controls that keep same-day correlation. b: shifting the event calendar gives two leads out of 11 most often, and four or more 15% of the time. c: the diagnostic's AUC exceeds that of four simple measures by 0.04 to 0.09, and every interval includes zero.](figures/summary.png)
+![Three panels. a: five versions of the data, each with a sketch of what it keeps within a day and from one day to the next, and the share of windows labelled systemic: 18.6% for observed returns, 0% when stocks are made independent, and 21 to 24% for three controls that keep same-day correlation. b: shifting the event calendar gives two leads out of 11 most often, and four or more 15% of the time. c: resampled differences between the diagnostic's AUC and that of four simple measures; 26 to 40% of resamples fall below zero and every interval includes zero.](figures/summary.png)
 
 **a** The label disappears when the stocks are made independent, but not when only the dynamics are
 destroyed. The test detects correlation on the same day, not dynamic coupling. **b** Four leads out of eleven is an
