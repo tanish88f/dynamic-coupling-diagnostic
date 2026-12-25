@@ -13,11 +13,11 @@ from pathlib import Path
 import numpy as np
 from matplotlib.collections import LineCollection
 from matplotlib.dates import DateFormatter, MonthLocator, YearLocator
-from matplotlib.patches import Circle, Ellipse, FancyArrowPatch, Rectangle
+from matplotlib.patches import Ellipse, FancyArrowPatch, Rectangle
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "analysis"))   # the analysis scripts import each other flat
-from analysis import composite as C
-from analysis.fix11_event_base_rate import EVENTS, NPZ, is_lead
+from analysis import diagnostic as C
+from analysis.event_base_rate import EVENTS, NPZ, is_lead
 from figstyle import (BAND_BLUE, BAND_ORANGE, BLUE, BLUES, COL, DASH, DOT, FAINT, FULL, GREY, GRID, INK, LIGHT, MUTED,
                       ORANGE, RUSTS, SEQ_BLUE, clean, dot, label, panel, plt, rows, save)
 
@@ -34,7 +34,7 @@ def load(name):
 
 
 def bundle():
-    return np.load(ROOT / "results" / "us_full_bundle.npz", allow_pickle=True)
+    return np.load(ROOT / "results" / "panel66_windows.npz", allow_pickle=True)
 
 
 def day(s):
@@ -82,7 +82,7 @@ def auc(pos, neg):
 
 
 def auc_sets():
-    """Scores and the pre-event and matched-calm windows of analysis/fix2_auc_ci.py, with its block bootstrap."""
+    """Scores and the pre-event and matched-calm windows of analysis/auc_intervals.py, with its block bootstrap."""
     d = bundle()
     tarr, dates = d["tarr"], list(d["dates"])
     total = len(dates)
@@ -106,7 +106,7 @@ def auc_sets():
         for k in draws:
             draws[k].append(own - auc(scores[k][take][p], scores[k][take][m]))
 
-    saved = load("fix2_auc_ci.json")
+    saved = load("auc_intervals.json")
     assert (pre.sum(), matched.sum()) == (saved["n_pre"], saved["n_matched"])
     for k, v in draws.items():
         draws[k] = np.array(v)
@@ -130,13 +130,13 @@ def matrix_glyph(ax, x, y, size, diag, off, n=4):
 
 
 def summary():
-    ab, corr = load("fix10_stage2_ablation.json")["placebo_separation"], load("fix9_corrinnov.json")
-    frozen = {s["name"]: s["rate"] for s in load("fix4_surrogates.json")["surrogates"]}["coupling-frozen"]
+    ab, corr = load("stage2_ablation.json")["placebo_separation"], load("correlated_null.json")
+    frozen = {s["name"]: s["rate"] for s in load("permuted_days.json")["surrogates"]}["coupling-frozen"]
     b7 = bundle()
     passes = {k: float((b7[k] < C.ALPHA).mean()) for k in ("ptl_r", "ptl_p", "ptl_b")}
     perm = next(p for p in corr["panels"] if p["panel"] == "coupling-frozen")["shift"]["per_window_significance_rate"]
     ar1 = corr["summary"]["corr_innov_null_shift_perwindow_mean"]
-    auc_json = load("fix2_auc_ci.json")
+    auc_json = load("auc_intervals.json")
     draws = auc_sets()[3]
 
     H = 4.28
@@ -204,7 +204,7 @@ def summary():
 
     # (b) moved calendars
     share = 100 * shifted_calendars()
-    p_value = load("fix11_event_base_rate.json")["circular_shift"]["p_at_least_observed"]
+    p_value = load("event_base_rate.json")["circular_shift"]["p_at_least_observed"]
     lower = 2.82
     b = place(0.45, lower, 2.35, 1.12)
     k = np.arange(len(share))
@@ -253,127 +253,82 @@ def summary():
     clean(c)
     c.spines["left"].set_visible(False)
     text(3.12, lower - 0.21, "(c)  No edge over a simple measure is significant", fontsize=8)
-    save(fig, "summary", PAPER, ROOT / "figures" / "summary.png")
+    save(fig, "summary", PAPER)
 
 
 # --------------------------------------------------------------------------------------------------- non-identification
-def node(ax, xy, name, r=0.13, face="white", edge=INK):
-    ax.add_patch(Circle(xy, r, fc=face, ec=edge, lw=0.8, zorder=3))
-    ax.text(*xy, name, ha="center", va="center", fontsize=7.2, zorder=4)
-
-
 def arrow(ax, p, q, color, rad=0.0, lw=1.1, shrink=9, ls="-"):
     ax.add_patch(FancyArrowPatch(p, q, connectionstyle=f"arc3,rad={rad}", arrowstyle="-|>", mutation_scale=7, color=color,
                                  lw=lw, shrinkA=shrink, shrinkB=shrink, zorder=2, ls=ls))
 
 
-def self_loop(ax, xy, color, side, r=0.13):
-    x, y = xy
-    arrow(ax, (x + side * r * 0.7, y + r * 0.8), (x + side * r * 0.7, y - r * 0.8), color, rad=-1.9 * side, shrink=0, lw=1.0)
+# --------------------------------------------------------------------------------------------------- figure 1
+def principle():
+    """What the covariance within a day does not decide (Theorem 1). Exact content, no data."""
+    H = 2.3
+    fig, place, text = canvas(FULL, H)
 
+    # (a) uncoupled systems diag(a1, a2) that have a covariance with correlation r
+    text(0.02, 0.02, "(a)  Uncoupled systems with one covariance", fontsize=8)
+    x = np.linspace(-0.999, 0.999, 801)
+    a1, a2 = np.meshgrid(x, x)
+    reach = np.sqrt((1 - a1 ** 2) * (1 - a2 ** 2)) / (1 - a1 * a2)        # admissible iff |r| < reach
+    ax = place(0.47, 0.3, 1.6, 1.6)
+    ax.contourf(a1, a2, reach, levels=[0, 0.5, 0.8, 0.95, 1.01], colors=["#edf2f9", BLUES[0], BLUES[1], BLUES[3]])
+    for r, at in ((0.5, 0.58), (0.8, 0.333), (0.95, 0.16)):
+        ax.text(-at, at, f"r = {r}", rotation=45, ha="center", va="center", fontsize=6.6,
+                bbox={"boxstyle": "square,pad=0.08", "fc": "white", "ec": "none", "alpha": 0.85})
+    ax.text(-0.93, 0.83, "r = 0:\nall pairs", fontsize=6.6, va="center", linespacing=1.05)
+    ax.set_xticks([-1, 0, 1])
+    ax.set_yticks([-1, 0, 1])
+    ax.set_xlabel("persistence $a_1$", labelpad=1.5)
+    ax.set_ylabel("persistence $a_2$", labelpad=0)
+    ax.set_aspect("equal")
 
-def nonid():
-    m, theta = 0.1, 0.4
-    A1 = (1 - m) * np.eye(2)
-    A2 = np.array([[1 - m - theta, theta], [theta, 1 - m - theta]])
+    # (b), (c) same covariance (r = 0.5): A = 0.8 I and A = 0.8 I - 0.3 w w', w = (1, -1)
+    r, a, tau = 0.5, 0.8, 0.3
+    w = np.array([1.0, -1.0])
+    gamma = np.array([[1.0, r], [r, 1.0]])
+    A1, A2 = a * np.eye(2), a * np.eye(2) - tau * np.outer(w, w)
+    for A in (A1, A2):
+        assert np.all(np.linalg.eigvalsh(gamma - A @ gamma @ A.T) > 0)
     k = np.arange(0, 13)
     r1 = np.array([np.linalg.matrix_power(A1, i)[:, 0] for i in k])
     r2 = np.array([np.linalg.matrix_power(A2, i)[:, 0] for i in k])
     assert np.allclose(r1.mean(1), r2.mean(1))
-    for A in (A1, A2):
-        assert np.all(np.linalg.eigvalsh(np.eye(2) - A @ A.T) > 0)
 
-    H = 2.3
-    fig, place, text = canvas(FULL, H)
-    text(0.02, 0.02, "(a)  Same summaries", fontsize=8)
-    for row, (title, coupled, col) in enumerate((("$B_1$: no coupling", False, BLUE), ("$B_2$: coupled", True, ORANGE))):
-        g = place(0.0, 0.25 + row * 0.79, 1.55, 0.79)
-        blank(g, (0, 1.55), (0, 0.79))
-        g.text(0.775, 0.72, title, ha="center", va="center", fontsize=7.6, color=col)
-        p, q = (0.45, 0.34), (1.10, 0.34)
-        self_loop(g, p, col, -1)
-        self_loop(g, q, col, 1)
-        if coupled:
-            arrow(g, p, q, col, rad=-0.28)
-            arrow(g, q, p, col, rad=-0.28)
-            g.text(0.775, 0.54, r"$\theta$", ha="center", va="center", fontsize=7.4, color=col)
-            g.text(0.775, 0.13, r"$\theta$", ha="center", va="center", fontsize=7.4, color=col)
-        node(g, p, "1")
-        node(g, q, "2")
-    text(0.02, 1.88, "Both:  $\\mathrm{Cov}\\,X=I$, margin $m$,\nmean has autocorrelation $1-m$.", fontsize=7, color=MUTED, linespacing=1.15)
-
-    text(1.78, 0.02, "(b)  Different stock by stock", fontsize=8)
-    for row, (title, y1, y2) in enumerate((("stock 1", r1[:, 0], r2[:, 0]), ("stock 2", r1[:, 1], r2[:, 1]))):
-        ax = place(2.1, 0.27 + row * 0.53, 1.33, 0.43)
-        ax.plot(k, y1, color=BLUE, lw=1.2)
-        dot(ax, k, y1, BLUE, size=2.8)
-        ax.plot(k, y2, color=ORANGE, lw=1.2)
-        dot(ax, k, y2, ORANGE, size=2.8)
+    text(2.45, 0.02, "(b)  Stock by stock they differ", fontsize=8)
+    for row, name in enumerate(("stock 1", "stock 2")):
+        ax = place(2.8, 0.3 + row * 0.85, 1.6, 0.72)
+        ax.plot(k, r1[:, row], color=BLUE, lw=1.2)
+        dot(ax, k, r1[:, row], BLUE, size=2.8)
+        ax.plot(k, r2[:, row], color=ORANGE, lw=1.2)
+        dot(ax, k, r2[:, row], ORANGE, size=2.8)
         ax.set_xlim(-0.3, 12.3)
-        ax.set_ylim(-0.06, 1.08)
-        ax.set_yticks([0, 0.5, 1], ["0", "", "1"])
-        ax.text(12.2, 1.02, title, ha="right", va="top", fontsize=7)
-        ax.set_xticks([0, 4, 8, 12], [])
+        ax.set_ylim(-0.05, 1.08)
+        ax.set_yticks([0, 0.5, 1], ["0", ".5", "1"])
+        ax.text(12.2, 1.06, name, ha="right", va="top", fontsize=7.2)
+        ax.set_xticks([0, 4, 8, 12], [] if row == 0 else ["0", "4", "8", "12"])
         clean(ax)
-    ax = place(2.1, 1.47, 1.33, 0.43)
-    ax.plot(k, r1.mean(1), color=BLUE, lw=2.6)
-    ax.plot(k, r2.mean(1), color=ORANGE, lw=1.1, ls=(0, (2.5, 2)))
+        if row == 0:
+            label(ax, 3.0, 0.62, "uncoupled", BLUE)
+            label(ax, 0.25, 0.07, "coupled", ORANGE)
+        else:
+            ax.set_xlabel("days after a unit shock to stock 1", labelpad=1.5)
+
+    text(4.75, 0.02, "(c)  The market sees no difference", fontsize=8)
+    ax = place(5.2, 0.3, 1.72, 1.57)
+    ax.plot(k, r1.mean(1), color=BLUE, lw=3.0)
+    ax.plot(k, r2.mean(1), color=ORANGE, lw=1.3, ls=(0, (2.5, 2)))
+    dot(ax, k, r2.mean(1), ORANGE, size=3.0)
     ax.set_xlim(-0.3, 12.3)
-    ax.set_ylim(-0.06, 0.62)
-    ax.set_yticks([0, 0.5], ["0", ".5"])
+    ax.set_ylim(-0.02, 0.56)
+    ax.set_yticks([0, 0.25, 0.5], ["0", ".25", ".5"])
     ax.set_xticks([0, 4, 8, 12])
-    ax.text(12.2, 0.6, "their mean: identical", ha="right", va="top", fontsize=7)
-    ax.set_xlabel("days after a unit shock to stock 1", labelpad=1.5)
+    ax.set_xlabel("days after the same shock", labelpad=1.5)
+    ax.text(12.2, 0.54, "mean of the two stocks:\nboth systems $0.8^k/2$", ha="right", va="top", fontsize=7.2, linespacing=1.15)
     clean(ax)
-    fig.text(1.83 / FULL, 1 - 1.05 / H, "response", rotation=90, va="center", ha="center", fontsize=7.6)
-
-    # (c) factor model and feedback twin
-    text(3.68, 0.02, "(c)  A common factor and its feedback twin", fontsize=8)
-    n, phi, v, sigma2 = 6, 0.9, 1.0, 1.0
-    b = np.linspace(1.2, 0.4, n)
-    c = phi * v / (sigma2 + v * b @ b)
-    B = c * np.outer(b, b) - np.eye(n)
-    cov = v * np.outer(b, b) + sigma2 * np.eye(n)
-    assert np.allclose(phi * v * np.outer(b, b) @ np.linalg.inv(cov) - np.eye(n), B)
-
-    g = place(3.68, 0.25, 1.35, 0.82)
-    blank(g, (0, 1.35), (0, 0.82))
-    stocks = [(0.18 + 0.2 * i, 0.14) for i in range(n)]
-    for s in stocks:
-        arrow(g, (0.68, 0.53), s, BLUE, shrink=5, lw=0.9)
-        g.add_patch(Circle(s, 0.055, fc="white", ec=INK, lw=0.7, zorder=3))
-    self_loop(g, (0.68, 0.53), BLUE, 1, r=0.105)
-    node(g, (0.68, 0.53), "$f$", r=0.105, face=BAND_BLUE)
-    g.text(0.02, 0.76, "one slowing factor", fontsize=7.2, color=BLUE, va="center")
-
-    g = place(3.68, 1.17, 1.35, 0.82)
-    blank(g, (0, 1.35), (0, 0.82))
-    ring = [(0.68 + 0.42 * np.cos(t), 0.32 + 0.26 * np.sin(t)) for t in np.pi / 2 + np.arange(6) * np.pi / 3]
-    for i in range(6):
-        for j in range(i + 1, 6):
-            g.plot(*zip(ring[i], ring[j]), color=ORANGE, lw=0.7, zorder=1)
-    for s in ring:
-        g.add_patch(Circle(s, 0.055, fc="white", ec=INK, lw=0.7, zorder=3))
-    g.text(0.02, 0.76, "feedback", fontsize=7.2, color=ORANGE, va="center")
-    g.text(0.02, 0.66, "among stocks", fontsize=7.2, color=ORANGE, va="center")
-
-    text(5.08, 0.94, r"$\Rightarrow$", fontsize=13)
-    hm = place(5.42, 0.42, 1.18, 1.18)
-    off = B + np.eye(n)
-    hm.imshow(off, cmap=SEQ_BLUE, vmin=0, vmax=off.max() * 1.05)
-    hm.set_xticks([])
-    hm.set_yticks([])
-    for s in hm.spines.values():
-        s.set_linewidth(0.6)
-    hm.set_title("the same operator", fontsize=7.6, pad=3)
-    cb = place(6.67, 0.42, 0.07, 1.18)
-    cb.imshow(np.linspace(off.max() * 1.05, 0, 128)[:, None], cmap=SEQ_BLUE, aspect="auto", extent=(0, 1, 0, off.max() * 1.05))
-    cb.set_xticks([])
-    cb.yaxis.tick_right()
-    cb.set_yticks([0, 0.1, 0.2])
-    cb.tick_params(labelsize=6.4, pad=1)
-    text(6.01, 1.66, "$B+I=c\\,bb^{\\top}$\nand the same covariance\nand first autocovariance", ha="center", fontsize=7, linespacing=1.15)
-    save(fig, "nonid", PAPER)
+    save(fig, "principle", PAPER, ROOT / "figures" / "principle.png")
 
 
 # --------------------------------------------------------------------------------------------------- theory
@@ -382,15 +337,15 @@ def spectrum(m, n=62, gap=0.10):
 
 
 def capacity(m, h, n=62, gap=0.10):
-    """Forward diversification capacity on the aligned spectrum of analysis/fix3_alignment.py."""
+    """Forward diversification capacity on the aligned spectrum of analysis/capacity_alignment.py."""
     mu = spectrum(m, n, gap)
     s = np.linspace(1.0, 0.3, n) * sum((1 + mu) ** (2 * k) for k in range(h))
     return s.sum() ** 2 / (s ** 2).sum()
 
 
 def factor_bound_draws():
-    """(beta, rho) for the one-factor panels of analysis/fix13_rho_factors.py, with its random sequence."""
-    from analysis.fix13_rho_factors import DRAWS, KS, N, NOISE, SEED, baskets, operator
+    """(beta, rho) for the one-factor panels of analysis/rho_factors.py, with its random sequence."""
+    from analysis.rho_factors import DRAWS, KS, N, NOISE, SEED, baskets, operator
     rng = np.random.default_rng(SEED)
     for k in KS:
         for _ in range(DRAWS):
@@ -400,12 +355,12 @@ def factor_bound_draws():
         b = rng.uniform(0.4, 1.2, N)
         beta.append(float((b ** 2).max() / (b @ b)))
         rho.append(C.rhoB(operator(np.outer(b, b), NOISE ** 2, standardize=False)))
-    assert round(min(rho), 4) == load("fix13_rho_factors.json")["one_market_factor"]["rho_min_raw_units"]
+    assert round(min(rho), 4) == load("rho_factors.json")["one_market_factor"]["rho_min_raw_units"]
     return np.array(beta), np.array(rho)
 
 
 def theory():
-    fix3 = load("fix3_alignment.json")
+    align = load("capacity_alignment.json")
     H = 4.0
     fig, place, text = canvas(FULL, H)
     top, low, ph = 0.3, 2.28, 1.36
@@ -467,26 +422,26 @@ def theory():
     # (d) misalignment
     text(0.02, low - 0.25, "(d)  The sign survives misalignment", fontsize=8)
     b = place(0.45, low, 1.55, ph)
-    s = fix3["single_mode_misalignment"]["slope_c_h_by_angle_deg"]
+    s = align["single_mode_misalignment"]["slope_c_h_by_angle_deg"]
     ang = np.array([int(k) for k in s])
-    emp = fix3["empirical_window_angles"]
+    emp = align["empirical_window_angles"]
     b.axvspan(emp["median"], emp["p90"], color=LIGHT, lw=0)
     b.axvline(emp["median"], color=GREY, lw=0.8)
     b.text(emp["median"] + 1.5, 4, "data: median\nto 90th\npercentile", fontsize=6.4, linespacing=1.05)
     b.fill_between(ang, 0, list(s.values()), color=BAND_BLUE, lw=0, alpha=0.6)
     b.plot(ang, list(s.values()), color=BLUE, lw=1.4)
     dot(b, ang, list(s.values()), BLUE, size=3.8)
-    lowest = fix3["adversarial_random_multimode"]["min_slope"]
+    lowest = align["adversarial_random_multimode"]["min_slope"]
     b.axhline(lowest, color=ORANGE, lw=1, ls=DASH)
     label(b, 1, lowest - 2.5, "lowest of 200 random\nbases, several modes", color=ORANGE, fontsize=6.4, va="top", linespacing=1.05)
     b.set_ylim(0, 72)
     b.set_xlim(0, 90)
     b.set_xticks([0, 30, 60, 90])
     b.set_xlabel("angle of shocks to slow mode (deg)", labelpad=1.5)
-    b.set_ylabel("slope $c_{20}$ of capacity", labelpad=2)
+    b.set_ylabel("fitted slope of $D_{20}$", labelpad=2)
     clean(b)
 
-    # (e) Theorem 4a
+    # (e) Theorem 5(b)
     text(2.2, low - 0.25, "(e)  One factor keeps $\\rho$ near 1", fontsize=8)
     e = place(2.68, low, 1.35, ph)
     beta, rho = factor_bound_draws()
@@ -501,7 +456,7 @@ def theory():
     e.set_xticks([0, 0.05, 0.1, 0.15, 0.2], ["0", ".05", ".1", ".15", ".2"])
     e.set_yticks([0.9, 0.95, 1.0])
     e.text(0.055, 1.002, "400 simulated panels", fontsize=6.6, color=BLUE, va="bottom")
-    e.text(0.07, 0.93, "bound of\nTheorem 4(a)", fontsize=6.8)
+    e.text(0.07, 0.93, "bound of\nTheorem 5(b)", fontsize=6.8)
     e.set_xlabel("largest loading share $\\beta$", labelpad=1.5)
     e.set_ylabel("population $\\rho$", labelpad=2)
     clean(e)
@@ -509,7 +464,7 @@ def theory():
     # (f) several factors
     text(4.3, low - 0.25, "(f)  Several factors lower $\\rho$, no feedback", fontsize=8)
     c = place(4.72, low, 2.2, ph)
-    by_k = load("fix13_rho_factors.json")["by_number_of_baskets"]
+    by_k = load("rho_factors.json")["by_number_of_baskets"]
     k = [r["K"] for r in by_k]
     c.axhline(0, color=INK, lw=0.6)
     c.fill_between(k, [r["p10"] for r in by_k], [r["p90"] for r in by_k], color=BLUES[0], alpha=0.45, lw=0)
@@ -571,13 +526,13 @@ def surrogate():
     text(1.66, 2.10, "up", fontsize=6.4)
     text(2.32, 2.12, "simulated; circles follow one day", fontsize=6.4, color=MUTED)
 
-    text(4.28, 0.02, "(c)  Size is exact, against independence only", fontsize=8)
+    text(4.28, 0.02, "(c)  Size is kept, against independence only", fontsize=8)
     a = place(4.68, 0.28, 2.22, 1.56)
     x = np.linspace(0, 1, 601)
     a.plot(x, x, color=INK, lw=0.9, ls=DASH)
     a.fill_between(x, 0, x, color=LIGHT, lw=0, alpha=0.7)
     for key, col, lw in (("ptl_b", BLUES[0], 3.2), ("ptl_r", BLUE, 1.6), ("ptl_p", ORANGE, 1.6)):
-        v = (np.sort(np.rint(d[key] * C.NSUR)) + 1) / (C.NSUR + 1)        # p-value of Theorem 3
+        v = (np.sort(np.rint(d[key] * C.NSUR)) + 1) / (C.NSUR + 1)        # p-value of Theorem 4
         a.step(np.r_[0, v, 1], np.r_[0, np.arange(1, len(v) + 1) / len(v), 1], where="post", color=col, lw=lw)
     a.axvline(3 / (C.NSUR + 1), color=MUTED, lw=0.8, ls=DOT)
     a.set_xlim(-0.012, 1)
@@ -596,13 +551,13 @@ def surrogate():
 
 # --------------------------------------------------------------------------------------------------- pivotality
 def pivotality_draws():
-    """The surrogate values behind results/fix9_corrinnov.json: same panel, windows and random sequence."""
-    from analysis.fix9_corrinnov import SEED, corr_innov_panel
-    from synthetic import scp_synthetic as S
+    """The surrogate values behind results/correlated_null.json: same panel, windows and random sequence."""
+    from analysis.correlated_null import SEED, corr_innov_panel
+    import simulated_panels as S
     X = S.dgp_genuine(np.random.default_rng(S.SEED + 100))
     rng = np.random.default_rng(SEED + 7)
     out = []
-    for r in load("fix9_corrinnov.json")["pivotality_scan"]:
+    for r in load("correlated_null.json")["pivotality_scan"]:
         W, n = r["W"], r["n"]
         t = 560 if W <= 240 else 600
         cols = np.linspace(0, X.shape[1] - 1, n).astype(int)
@@ -620,7 +575,7 @@ def pivotality_draws():
 
 def pivotality():
     draws = pivotality_draws()
-    parts = {(r["W"], r["n"]): r for r in load("fix9_corrinnov.json")["statistic_decomposition"]}
+    parts = {(r["W"], r["n"]): r for r in load("correlated_null.json")["statistic_decomposition"]}
     H = 2.75
     fig, place, text = canvas(COL, H)
     top, ph = 0.56, 1.84
@@ -683,7 +638,7 @@ def timeline():
     d = np.load(NPZ, allow_pickle=True)
     dates, tarr, z = d["dates"], d["tarr"], d["zr"]
     t = [day(dates[i]) for i in tarr]
-    timing = {e["event"]: e["timing"] for e in load("canonical_us.json")["events"]}
+    timing = {e["event"]: e["timing"] for e in load("panel62.json")["events"]}
     H = 3.35
     fig, place, text = canvas(FULL, H)
     left, width = 1.08, FULL - 1.08 - 0.05
@@ -698,8 +653,8 @@ def timeline():
     a.set_yticks([-9, -6, -3, 0, 3])
     look = {"LEAD": (ORANGE, "-", 1.2), "coincident": (MUTED, "-", 0.8), "none": (MUTED, (0, (1.5, 1.5)), 0.8)}
     level = {"GFC_Lehman": (2, "right"), "GFC_Oct2008": (1, "left"), "FlashCrash2010": (2, "left"), "USDowngrade2011": (1, "left"),
-             "China2015": (2, "right"), "Jan2016": (1, "left"), "Volmageddon2018": (2, "right"), "Q4_2018": (1, "left"),
-             "COVID2020": (2, "left"), "Jun2022": (1, "right"), "Sep2022": (1, "left")}
+             "China2015": (2, "right"), "Jan2016": (1, "left"), "Volmageddon2018": (2, "right"), "Q4_2018": (2, "left"),
+             "COVID2020": (1, "left"), "Jun2022": (2, "right"), "Sep2022": (1, "left")}
     for name, s, _ in EVENTS:
         col, ls, lw = look[timing[name]]
         lev, side = level[name]
@@ -720,11 +675,11 @@ def timeline():
         for i in np.flatnonzero(on):
             end = t[min(i + 1, len(t) - 1)]
             b.add_patch(Rectangle((t[i].toordinal() - date(1970, 1, 1).toordinal(), yi - 0.36), max((end - t[i]).days, 7) + 2, 0.72, fc=col, ec="none"))
-    # every trading day on which the frozen lead rule would fire, had an episode started that day
+    # every trading day on which the lead rule would fire, had an episode started that day
     zz, sig = d["zr"], d["sigr"].astype(float)
     lo_d, hi_d = int(tarr[0]) + 30, len(dates) - 60
     flag = np.array([is_lead(e, tarr, zz, sig) for e in range(lo_d, hi_d)])
-    assert round(float(flag.mean()), 3) == load("fix11_event_base_rate.json")["base_rate_all_days"]
+    assert round(float(flag.mean()), 3) == load("event_base_rate.json")["base_rate_all_days"]
     x = np.array([day(dates[e]).toordinal() - date(1970, 1, 1).toordinal() for e in range(lo_d, hi_d)])
     for i in np.flatnonzero(flag):
         b.add_patch(Rectangle((x[i], -0.36), 3.2, 0.72, fc=ORANGE, ec="none"))
@@ -751,7 +706,7 @@ def episodes():
              ("February 2018", "2017-06-01", "2018-07-31", ["Volmageddon2018"]),
              ("March 2020", "2019-08-01", "2020-12-31", ["COVID2020"])]
     events = {n: s for n, s, _ in EVENTS}
-    saved = {e["event"]: e for e in load("canonical_us.json")["events"]}
+    saved = {e["event"]: e for e in load("panel62.json")["events"]}
     H = 2.75
     fig, place, text = canvas(FULL, H)
     widths, x0 = [2.45, 1.98, 1.98], 0.45
@@ -826,77 +781,14 @@ def episodes():
     save(fig, "episodes", PAPER)
 
 
-# --------------------------------------------------------------------------------------------------- horizons
-def horizons():
-    scores, pre, matched, _ = auc_sets()
-    saved = load("fix2_auc_ci.json")["auc"]
-    c3 = load("us_corroboration.json")["c3"]
-    h = np.array([int(k[1:]) for k in c3])
-    H = 4.38
-    fig, place, text = canvas(COL, H)
-
-    text(0.02, 0.02, "(a)  25 days before an episode against calm", fontsize=8)
-    a = place(0.42, 0.25, 1.6, 1.6)
-    a.plot([0, 1], [0, 1], color=INK, lw=0.7, ls=DASH)
-    style = [("avgcorr", "average correlation", GREY, "-", 0.9), ("pc1", "first component", GREY, DASH, 0.9),
-             ("coverank", "effective rank", GREY, DOT, 1.1), ("rvol", "realized volatility", ORANGE, "-", 1.3),
-             ("composite", "diagnostic", BLUE, "-", 1.7)]
-    for key, name, col, ls, lw in style:
-        pos, neg = scores[key][pre], scores[key][matched]
-        th = np.r_[np.inf, np.unique(np.r_[pos, neg])[::-1]]
-        tpr = np.array([(pos >= c).mean() for c in th])
-        fpr = np.array([(neg >= c).mean() for c in th])
-        assert abs(np.trapezoid(tpr, fpr) - saved[key]) < 6e-4
-        a.plot(fpr, tpr, color=col, ls=ls, lw=lw)
-    a.set_xlim(-0.005, 1)
-    a.set_ylim(0, 1.005)
-    a.set_aspect("equal", adjustable="box")
-    a.set_xticks([0, 0.5, 1], ["0", ".5", "1"])
-    a.set_yticks([0, 0.5, 1], ["0", ".5", "1"])
-    a.set_xlabel("share of calm windows above", labelpad=1.5)
-    a.set_ylabel("share of pre-event windows above", labelpad=1)
-    clean(a)
-    text(2.12, 0.42, "AUC", fontsize=7, color=MUTED)
-    for i, (key, name, col, ls, lw) in enumerate(style[::-1]):
-        g = place(2.1, 0.62 + 0.21 * i, 1.29, 0.17)
-        blank(g, (0, 1.29), (0, 0.17))
-        g.plot([0.01, 0.16], [0.085, 0.085], color=col, ls=ls, lw=lw)
-        g.text(0.2, 0.08, f"{saved[key]:.3f}", fontsize=6.8, va="center")
-        g.text(0.48, 0.08, name.replace("average", "avg."), fontsize=6.6, va="center")
-
-    text(0.02, 2.31, "(b)  By horizon: eleven episodes per point", fontsize=8)
-    b = place(0.42, 2.54, 2.23, 1.5)
-    se = 0.09
-    b.axhspan(0.5 - 2 * se, 0.5 + 2 * se, color="#efeff0", lw=0, zorder=0)
-    b.axhspan(0.5 - se, 0.5 + se, color="#e0e2e5", lw=0, zorder=0)
-    b.axhline(0.5, color=INK, lw=0.7, ls=DASH)
-    for key, col, lw, ls, mk in (("avgcorr", GREY, 1.0, "-", "o"), ("pc1", GREY, 1.0, DASH, "s"), ("rvol", ORANGE, 1.3, "-", "o"),
-                                 ("composite", BLUE, 1.7, "-", "o")):
-        v = [c3[k][key] for k in c3]
-        b.plot(h, v, color=col, lw=lw, ls=ls)
-        dot(b, h, v, col, size=3.8, marker=mk)
-    for yy, s, col in ((0.615, "diagnostic", BLUE), (0.545, "volatility", ORANGE), (0.445, "avg.\ncorrelation", INK),
-                       (0.385, "first\ncomponent", INK)):
-        b.text(63, yy, s, va="center", fontsize=6.8, color=col, linespacing=1.0, clip_on=False)
-    b.text(0, 0.5 - 2 * se + 0.008, "grey: chance $\\pm$1 and $\\pm$2 standard errors ($\\approx$0.09)", fontsize=6.4, color=MUTED)
-    b.set_xlim(-2, 62)
-    b.set_xticks(h)
-    b.set_ylim(0.3, 0.76)
-    b.set_yticks([0.3, 0.4, 0.5, 0.6, 0.7])
-    b.set_xlabel("trading days before the episode", labelpad=1.5)
-    b.set_ylabel("AUC", labelpad=2)
-    clean(b)
-    save(fig, "horizons", PAPER)
-
-
 # --------------------------------------------------------------------------------------------------- mechanism
 def mechanism():
     d = bundle()
-    mech = sorted(load("us_corroboration.json")["mechanism"].items(), key=lambda kv: (kv[1]["rho_med"], kv[1]["P_rho_gt_half"]))
-    by_k = {r["K"]: r["median"] for r in load("fix13_rho_factors.json")["by_number_of_baskets"]}
-    H = 3.98
+    mech = sorted(load("panel66.json")["mechanism"].items(), key=lambda kv: (kv[1]["rho_med"], kv[1]["P_rho_gt_half"]))
+    by_k = {r["K"]: r["median"] for r in load("rho_factors.json")["by_number_of_baskets"]}
+    H = 3.05
     fig, place, text = canvas(COL, H)
-    top, ph = 0.42, 3.03
+    top, ph = 0.42, H - 0.95
     a = place(0.8, top, 1.82, ph)
     edges = np.arange(-0.36, 0.901, 0.03)
     hist = {}
@@ -945,7 +837,7 @@ def mechanism():
 
 
 def main():
-    for draw in (summary, nonid, theory, surrogate, pivotality, timeline, episodes, horizons, mechanism):
+    for draw in (principle, summary, theory, surrogate, pivotality, timeline, episodes, mechanism):
         draw()
         print("drew", draw.__name__, flush=True)
 

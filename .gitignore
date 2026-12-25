@@ -10,5 +10,7 @@ venv/
 *.fls
 *.fdb_latexmk
 *.synctex.gz
+.lake/
 # Yahoo Finance prices and returns are not redistributed
-results/us_full_bundle_local*.npz
+results/*_prices*.npz
+data/local/

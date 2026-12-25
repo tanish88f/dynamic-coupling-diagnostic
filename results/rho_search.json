@@ -1,0 +1,26 @@
+{
+ "starts": 40,
+ "seed": 7,
+ "sizes": [
+  {
+   "N": 3,
+   "smallest_found": 0.5,
+   "value_of_theorem_5c": 0.5
+  },
+  {
+   "N": 5,
+   "smallest_found": 0.6124,
+   "value_of_theorem_5c": 0.6124
+  },
+  {
+   "N": 10,
+   "smallest_found": 0.6667,
+   "value_of_theorem_5c": 0.6667
+  },
+  {
+   "N": 20,
+   "smallest_found": 0.6882,
+   "value_of_theorem_5c": 0.6882
+  }
+ ]
+}

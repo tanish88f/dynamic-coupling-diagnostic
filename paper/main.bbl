@@ -1,4 +1,4 @@
-\begin{thebibliography}{22}
+\begin{thebibliography}{24}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -12,18 +12,19 @@ Tobias Adrian and Markus~K. Brunnermeier.
   1705--1741, 2016.
 \newblock \doi{10.1257/aer.20120555}.
 
+\bibitem[Ansley and Kohn(1986)]{ansley1986}
+Craig~F. Ansley and Robert Kohn.
+\newblock A note on reparameterizing a vector autoregressive moving average
+  model to enforce stationarity.
+\newblock \emph{Journal of Statistical Computation and Simulation}, 24\penalty0
+  (2):\penalty0 99--106, 1986.
+\newblock \doi{10.1080/00949658608810893}.
+
 \bibitem[Bai and Ng(2002)]{baing2002}
 Jushan Bai and Serena Ng.
 \newblock Determining the number of factors in approximate factor models.
 \newblock \emph{Econometrica}, 70\penalty0 (1):\penalty0 191--221, 2002.
 \newblock \doi{10.1111/1468-0262.00273}.
-
-\bibitem[Basu and Michailidis(2015)]{basu2015}
-Sumanta Basu and George Michailidis.
-\newblock Regularized estimation in sparse high-dimensional time series models.
-\newblock \emph{The Annals of Statistics}, 43\penalty0 (4):\penalty0
-  1535--1567, 2015.
-\newblock \doi{10.1214/15-AOS1315}.
 
 \bibitem[Billio et~al.(2012)Billio, Getmansky, Lo, and
   Pelizzon]{billio2012econometric}
@@ -96,12 +97,13 @@ Nicolae G{\^a}rleanu and Lasse~Heje Pedersen.
   1980--2022, 2011.
 \newblock \doi{10.1093/rfs/hhr027}.
 
-\bibitem[Grossman and Miller(1988)]{grossman1988}
-Sanford~J. Grossman and Merton~H. Miller.
-\newblock Liquidity and market structure.
-\newblock \emph{The Journal of Finance}, 43\penalty0 (3):\penalty0 617--633,
+\bibitem[Grossman(1988)]{grossman1988}
+Sanford~J. Grossman.
+\newblock An analysis of the implications for stock and futures price
+  volatility of program trading and dynamic hedging strategies.
+\newblock \emph{The Journal of Business}, 61\penalty0 (3):\penalty0 275--298,
   1988.
-\newblock \doi{10.1111/j.1540-6261.1988.tb04594.x}.
+\newblock \doi{10.1086/296433}.
 
 \bibitem[Guttal et~al.(2016)Guttal, Raghavendra, Goel, and Hoarau]{guttal2016}
 Vishwesha Guttal, Srinivas Raghavendra, Nikunj Goel, and Quentin Hoarau.
@@ -114,6 +116,12 @@ Vishwesha Guttal, Srinivas Raghavendra, Nikunj Goel, and Quentin Hoarau.
 Kenneth~D. Harris.
 \newblock A shift test for independence in generic time series, 2020.
 \newblock arXiv:2012.06862.
+
+\bibitem[Hemerik and Goeman(2018)]{hemerik2018}
+Jesse Hemerik and Jelle Goeman.
+\newblock Exact testing with random permutations.
+\newblock \emph{TEST}, 27\penalty0 (4):\penalty0 811--825, 2018.
+\newblock \doi{10.1007/s11749-017-0571-1}.
 
 \bibitem[K{\"u}nsch(1989)]{kunsch1989}
 Hans~R. K{\"u}nsch.
@@ -156,6 +164,13 @@ Marten Scheffer, Jordi Bascompte, William~A. Brock, Victor Brovkin, Stephen~R.
 \newblock Early-warning signals for critical transitions.
 \newblock \emph{Nature}, 461\penalty0 (7260):\penalty0 53--59, 2009.
 \newblock \doi{10.1038/nature08227}.
+
+\bibitem[Singh(2026)]{singh2026zero}
+Tanish Singh.
+\newblock Zero-frequency geometry as a hidden dimension of systemic risk: A
+  theorem and a failed test.
+\newblock Working paper, 2026.
+\newblock URL \url{https://github.com/tanish88f/zero-frequency-geometry}.
 
 \bibitem[Theiler et~al.(1992)Theiler, Eubank, Longtin, Galdrikian, and
   Farmer]{theiler1992}

@@ -1,6 +1,7 @@
 numpy>=2.0
+scipy>=1.11
 matplotlib>=3.8
 pytest>=8
-# only to download prices again (replication/scp_full_us.py)
+# only to download prices again (analysis/second_panel.py)
 # pandas>=2.2
 # yfinance>=1.3
